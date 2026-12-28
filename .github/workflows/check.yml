@@ -14,7 +14,7 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: |
-          for f in app.js parse.js course.js sw.js tests/check.cjs; do
+          for f in app.js parse.js course.js review.js sw.js tests/check.cjs; do
             node --check "$f"
           done
       - name: Check questions and course

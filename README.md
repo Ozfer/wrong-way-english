@@ -10,6 +10,7 @@ Grammar drills for modern American English, built for phones. Every wrong answer
 - Fill in stories with a, an, the, or nothing, and change sentences into negatives, questions, and other times
 - Easy mode switches to multiple choice
 - Missed questions come back at the end of the round, and again in later rounds
+- Spaced review brings questions back after 1, 3, 7, 14, and 30 days; home shows what's due and each topic shows mastery
 - Optional roasts for sentences that sound like a pirate, a poet, or a caveman
 - Progress is saved on your own phone. You can save it to a file and load it on another phone. There are no accounts and no tracking.
 

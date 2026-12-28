@@ -47,7 +47,9 @@ h2 { font-size: 20px; font-weight: 800; margin: 28px 0 8px; }
 .topics button:focus-visible { outline-offset: -3px; }
 .num { font-weight: 800; color: var(--green-text); font-variant-numeric: tabular-nums; }
 .score { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.score small { display: block; font-size: 11px; font-weight: 400; line-height: 1.1; color: var(--soft); }
 .score.full { color: var(--green-text); font-weight: 800; }
+.score.full small { color: var(--green-text); }
 .note { color: var(--soft); margin-top: 14px; }
 .switch { display: flex; gap: 12px; align-items: center; min-height: 48px; margin-top: 22px; }
 .switch input { width: 24px; height: 24px; flex: none; accent-color: var(--green); }

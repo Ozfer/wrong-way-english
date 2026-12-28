@@ -5,6 +5,7 @@ globalThis.window = globalThis;
 for (const f of fs.readdirSync(path.join(root, "bank")).sort()) require(path.join(root, "bank", f));
 require(path.join(root, "parse.js"));
 require(path.join(root, "course.js"));
+require(path.join(root, "review.js"));
 const { parseBank, solved, fill, drill, decoys, broken, matches, words, storyParts } = globalThis.Grammar;
 const topics = parseBank(globalThis.BANK), errors = [], ids = new Set();
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -79,6 +80,26 @@ if (new Set(lessons.flatMap((s) => s.questions)).size !== ids.size || lessons.fl
 if (lessons.some((s) => s.questions.length < 3)) errors.push("a lesson is too short");
 if (new Set(steps.map((s) => s.key)).size !== steps.length) errors.push("duplicate lesson key");
 console.log(`Course: ${units.length} units, ${lessons.length} lessons, ${units.length} tests`);
+
+// Review scheduling: legacy saves migrate, correct answers climb the boxes, misses come due at once.
+{
+  const { DAY, DAYS, MASTER, cleanEntry, schedule, isDue, mastery } = globalThis.Review;
+  const now = 1_000_000;
+  const oldRight = cleanEntry([1, now]), oldWrong = cleanEntry([0, now]);
+  if (!oldRight || oldRight[2] !== 1 || oldRight[3] !== now + DAY || mastery(oldRight) !== "learning") errors.push("review: legacy right entry didn't migrate");
+  if (!oldWrong || oldWrong[2] !== 0 || !isDue(oldWrong, now) || mastery(oldWrong) !== "learning") errors.push("review: legacy wrong entry didn't migrate");
+  let entry = schedule(null, true, now);
+  if (entry[2] !== 1 || entry[3] !== now + DAYS[0] * DAY || mastery(entry) !== "learning") errors.push("review: first correct answer should be box 1");
+  for (let i = 1; i < DAYS.length; i++) {
+    entry = schedule(entry, true, now);
+    if (entry[2] !== i + 1 || entry[3] !== now + DAYS[i] * DAY) errors.push(`review: correct answer should reach box ${i + 1}`);
+  }
+  if (entry[2] !== MASTER || mastery(entry) !== "mastered") errors.push("review: final box should be mastered");
+  if (schedule(entry, true, now)[2] !== MASTER) errors.push("review: mastered question should stay in the final box");
+  const failed = schedule(entry, false, now);
+  if (failed[2] !== 0 || !isDue(failed, now) || mastery(failed) !== "learning") errors.push("review: a miss should reset progress and be due now");
+  if (cleanEntry([2, now]) !== null || cleanEntry(["x"]) !== null) errors.push("review: invalid entry should be rejected");
+}
 
 if (process.argv.includes("--list")) for (const t of topics) for (const q of t.questions) console.log(`${t.id}\t${solved(q)}`);
 console.log(`${sentences} questions use whole sentences, ${retype} can be retyped from a broken version`);

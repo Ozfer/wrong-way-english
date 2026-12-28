@@ -1,5 +1,6 @@
 // Wrong Way English. Copyright (C) 2026 Ozfer. GPL version 3 with an app store exception: see LICENSE and LICENSE-EXCEPTION.md.
 const { parseBank, solved, clean, words, drill, decoys, broken, matches, reason, diff, storyParts } = globalThis.Grammar;
+const { cleanEntry, schedule, isDue, mastery } = globalThis.Review;
 const topics = parseBank(window.BANK);
 const { units, steps } = Course.buildCourse(topics);
 const all = topics.flatMap((t) => t.questions);
@@ -23,7 +24,8 @@ function cleanSave(raw) {
   if (!plain(raw)) return base;
   const seen = {}, done = {};
   if (plain(raw.seen)) for (const [id, value] of Object.entries(raw.seen)) {
-    if (safeKey(id) && Array.isArray(value) && (value[0] === 0 || value[0] === 1) && Number.isFinite(value[1])) seen[id] = [value[0], value[1]];
+    const entry = safeKey(id) ? cleanEntry(value) : null;
+    if (entry) seen[id] = entry;
   }
   if (plain(raw.done)) for (const [key, value] of Object.entries(raw.done)) if (safeKey(key) && value) done[key] = 1;
   let streak = base.streak;
@@ -44,9 +46,23 @@ function cleanSave(raw) {
 let save = defaultSave();
 try { save = cleanSave(JSON.parse(localStorage.getItem(KEY))); } catch {}
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
-// seen[id] = [was the latest answer right (1 or 0), time of that answer]
+// seen[id] = [was the latest answer right (1 or 0), time of that answer, review box, next review time]
 const isRight = (q) => save.seen[q.id]?.[0] === 1;
 const isMissed = (q) => save.seen[q.id]?.[0] === 0;
+const isDueQ = (q) => isDue(save.seen[q.id]);
+const masteryOf = (q) => mastery(save.seen[q.id]);
+function topicProgress(t) {
+  const out = { total: t.questions.length, mastered: 0, reviewing: 0, learning: 0, fresh: 0, due: 0 };
+  for (const q of t.questions) {
+    const m = masteryOf(q);
+    if (m === "mastered") out.mastered++;
+    else if (m === "reviewing") out.reviewing++;
+    else if (m === "learning") out.learning++;
+    else out.fresh++;
+    if (isDueQ(q)) out.due++;
+  }
+  return out;
+}
 
 /* ---------- helpers ---------- */
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -89,6 +105,13 @@ function mixed() {
   const rest = pick(all.filter((q) => !isMissed(q)), ROUND - missed.length);
   return shuffle([...missed, ...rest]);
 }
+// A short daily session: due reviews first, plus two new questions when there are any.
+function reviewQuestions() {
+  const due = pick(all.filter(isDueQ), ROUND - 2);
+  const fresh = pick(all.filter((q) => !save.seen[q.id]), 2);
+  const picked = [...due, ...fresh];
+  return picked.length ? shuffle(picked) : mixed();
+}
 
 const REPO = "https://github.com/Ozfer/wrong-way-english";
 const footer = `<footer><a href="${REPO}">Source code on GitHub</a>
@@ -97,17 +120,22 @@ const footer = `<footer><a href="${REPO}">Source code on GitHub</a>
 /* ---------- home ---------- */
 function home() {
   const right = all.filter(isRight).length, missed = all.filter(isMissed).length;
+  const due = all.filter(isDueQ).length, fresh = all.filter((q) => !save.seen[q.id]).length;
+  const mastered = all.filter((q) => masteryOf(q) === "mastered").length;
   const started = Object.keys(save.seen).length > 0;
+  const courseLine = doneCount() ? `${doneCount()} of ${steps.length} lessons done${streakNow() ? `, ${streakText()}` : ""}` : "Short lessons, easiest first. It saves your place.";
+  const reviewLine = !due && started ? " · no reviews due today" : "";
   show(`
     <section class="sign">
       <h1>Wrong Way English</h1>
       <p>Tough drills for modern American English. Get one wrong and you'll find out exactly why.</p>
-      <button class="btn go" data-course>${doneCount() ? "Continue the course" : "Start the course"}</button>
-      <p class="under">${doneCount() ? `${doneCount()} of ${steps.length} lessons done${streakNow() ? `, ${streakText()}` : ""}` : "Short lessons, easiest first. It saves your place."}</p>
+      ${due ? `<button class="btn go" data-review>Review due (${due})</button>` : ""}
+      <button class="btn ${due ? "" : "go"}" data-course>${doneCount() ? "Continue the course" : "Start the course"}</button>
+      <p class="under">${courseLine}${reviewLine}</p>
     </section>
     <div class="stack"><button class="btn" data-mix>Quick grill: ${ROUND} random questions</button></div>
     ${missed ? `<div class="stack"><button class="btn" data-missed>Fix my mistakes (${missed})</button></div>` : ""}
-    ${started ? `<p class="note">You have ${right} of ${all.length} questions right.</p>` : ""}
+    ${started ? `<p class="note">You have ${right} of ${all.length} questions right · ${mastered} mastered${fresh ? ` · ${fresh} not tried` : ""}.</p>` : ""}
     <label class="switch"><input type="checkbox" data-roast ${save.roast ? "checked" : ""}><span>Roast my wrong answers (pirate, medieval, caveman)</span></label>
     <label class="switch tight"><input type="checkbox" data-easy ${save.easy ? "checked" : ""}><span>Easy mode: multiple choice instead of whole sentences</span></label>
     <input class="search" type="search" placeholder="Find a topic, like past tense" aria-label="Find a topic">
@@ -119,8 +147,8 @@ function home() {
     const hits = topics.filter((t) => words.every((w) => `${t.title} ${t.group} ${t.rule}`.toLowerCase().includes(w)));
     const groups = [...new Set(hits.map((t) => t.group))];
     list.innerHTML = groups.map((g) => `<h2>${esc(g)}</h2><ul class="topics">${hits.filter((t) => t.group === g).map((t) => {
-      const n = t.questions.filter(isRight).length, full = n === t.questions.length;
-      return `<li><button data-topic="${t.id}"><span class="num">${t.number}</span><span>${esc(t.title)}</span><span class="score ${full ? "full" : ""}">${n}/${t.questions.length}</span></button></li>`;
+      const p = topicProgress(t), full = p.mastered === p.total;
+      return `<li><button data-topic="${t.id}"><span class="num">${t.number}</span><span>${esc(t.title)}</span><span class="score ${full ? "full" : ""}">${p.mastered}/${p.total}<small>mastered</small></span></button></li>`;
     }).join("")}</ul>`).join("") || `<p class="note">No topic matches that. Try a shorter word, like "past" or "the."</p>`;
     on("[data-topic]", (el) => { location.hash = "/topic/" + el.dataset.topic; });
   };
@@ -128,6 +156,7 @@ function home() {
   app.querySelector(".search").addEventListener("input", (e) => draw(e.target.value));
   app.querySelector("[data-roast]").addEventListener("change", (e) => { save.roast = e.target.checked; store(); });
   app.querySelector("[data-easy]").addEventListener("change", (e) => { save.easy = e.target.checked; store(); });
+  on("[data-review]", () => start(reviewQuestions(), { again: reviewQuestions, review: true }));
   on("[data-course]", () => { location.hash = "/course"; });
   on("[data-mix]", () => start(mixed(), { again: mixed }));
   on("[data-missed]", () => start(pick(all.filter(isMissed), ROUND), { again: mixed }));
@@ -135,11 +164,14 @@ function home() {
 
 /* ---------- topic ---------- */
 function topicPage(t) {
-  const next = topics[t.number], missed = t.questions.filter(isMissed);
+  const next = topics[t.number], missed = t.questions.filter(isMissed), p = topicProgress(t);
+  const startedTopic = p.mastered + p.reviewing + p.learning > 0;
   show(`
     <div class="top"><button class="link" data-home>All topics</button></div>
     <div class="exit">Topic ${t.number}</div>
     <section class="sign"><h1>${esc(t.title)}</h1><p>${esc(t.rule)}</p>
+      ${startedTopic ? `<div class="bar" role="progressbar" aria-label="Mastery" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.mastered}"><i style="width:${(100 * p.mastered) / p.total}%"></i></div>
+      <p class="under">${p.mastered} of ${p.total} mastered${p.due ? ` · ${p.due} due for review` : ""}</p>` : ""}
       <button class="btn go" data-go>Start: ${t.questions.length} questions</button></section>
     ${missed.length ? `<h2>You missed these last time</h2><ul class="missed">${missed.map((q) => `<li><b>${esc(solved(q))}</b>${esc(whyRight(q))}</li>`).join("")}</ul>` : ""}
     ${next ? `<div class="stack"><button class="btn" data-next>Next topic: ${esc(next.title)}</button></div>` : ""}`);
@@ -352,8 +384,8 @@ function grade(q, ok, answer) {
 
 // Saves the result and shows the verdict.
 function finish(q, ok, sign, body) {
-  const at = round.at, first = at < round.total;
-  save.seen[q.id] = [ok ? 1 : 0, Date.now()];
+  const at = round.at, first = at < round.total, now = Date.now(), previous = save.seen[q.id];
+  save.seen[q.id] = schedule(previous, ok, now);
   store();
   // A missed question comes back at the end. In the course, it keeps coming back until it's right.
   const requeue = !ok && (first || round.step);
@@ -368,7 +400,7 @@ function finish(q, ok, sign, body) {
       <details class="rule"><summary>The rule: ${esc(ruleFor(q))}</summary><p>Topic: ${esc(q.topic.title)}. ${esc(q.topic.rule)}</p></details></section>
     <div class="dock"><div>${canSpeak ? '<button class="btn hear" data-hear>Hear it</button>' : ""}<button class="btn go" data-next>Next</button></div></div>`;
   on("[data-appeal]", (el) => {
-    save.seen[q.id] = [1, Date.now()];
+    save.seen[q.id] = schedule(previous, true, Date.now());
     store();
     if (first) round.misses.pop();
     if (requeue) round.queue.pop();
@@ -384,17 +416,17 @@ function finish(q, ok, sign, body) {
 
 function results() {
   if (round.step) return lessonDone();
-  const { total, misses, topic, again } = round, right = total - misses.length;
+  const { total, misses, topic, again, review } = round, right = total - misses.length;
   const line = misses.length === 0 ? "Clean sweep. You sound like you grew up here."
     : right / total >= 0.7 ? "Solid. Clean up the ones below and you're set."
     : "Rough round, and that's what the drills are for. Read these, then go again.";
   show(`
     <section class="sign"><h1>${right} of ${total} right the first time</h1><p>${line}</p>
-      <button class="btn go" data-again>${topic ? "Drill this topic again" : "Grill me again"}</button></section>
+      <button class="btn go" data-again>${topic ? "Drill this topic again" : review ? "Review again" : "Grill me again"}</button></section>
     <div class="stack"><button class="btn" data-home>All topics</button></div>
     ${misses.length ? `<h2>What you missed</h2><ul class="missed">${misses.map((q) =>
       `<li><b>${esc(solved(q))}</b>${esc(whyRight(q))}</li>`).join("")}</ul>` : ""}`);
-  on("[data-again]", () => start(topic ? shuffle(topic.questions) : again(), { topic, again }));
+  on("[data-again]", () => start(topic ? shuffle(topic.questions) : again(), { topic, again, review }));
   on("[data-home]", () => { round = null; location.hash = "/"; });
 }
 

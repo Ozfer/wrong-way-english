@@ -1,7 +1,7 @@
 // Network first, so updates show up right away. The saved copy is for offline use.
-const CACHE = "wrong-way-english-v2";
+const CACHE = "wrong-way-english-v3";
 const CORE = [
-  "./", "index.html", "style.css", "app.js", "parse.js", "course.js", "manifest.webmanifest", "icon.svg",
+  "./", "index.html", "style.css", "app.js", "parse.js", "course.js", "review.js", "manifest.webmanifest", "icon.svg",
   "icon-180.png", "icon-192.png", "icon-512.png",
   "fonts/overpass-400.woff2", "fonts/overpass-600.woff2", "fonts/overpass-800.woff2",
   "bank/1-nouns-pronouns.js", "bank/2-tenses.js", "bank/3-verbs-more.js", "bank/4-sentences-style.js",
