@@ -4,6 +4,7 @@ const root = path.join(__dirname, "..");
 globalThis.window = globalThis;
 for (const f of fs.readdirSync(path.join(root, "bank")).sort()) require(path.join(root, "bank", f));
 require(path.join(root, "parse.js"));
+require(path.join(root, "course.js"));
 const { parseBank, solved, fill, drill, decoys, broken, matches, words } = globalThis.Grammar;
 const topics = parseBank(globalThis.BANK), errors = [], ids = new Set();
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -47,6 +48,15 @@ for (const entry of map.split(";")) {
   for (let i = a; i <= b; i++) covered.add(i);
 }
 for (let i = 1; i <= 145; i++) if (!covered.has(i)) errors.push("checklist subject not covered: " + i);
+
+// The course must teach every topic once and every question once.
+const { units, steps } = globalThis.Course.buildCourse(topics);
+const lessons = steps.filter((s) => !s.test);
+for (const t of topics) if (units.filter((u) => u.topics.includes(t)).length !== 1) errors.push("topic isn't in the course exactly once: " + t.id);
+if (new Set(lessons.flatMap((s) => s.questions)).size !== ids.size || lessons.flatMap((s) => s.questions).length !== ids.size) errors.push("the course doesn't use every question exactly once");
+if (lessons.some((s) => s.questions.length < 3)) errors.push("a lesson is too short");
+if (new Set(steps.map((s) => s.key)).size !== steps.length) errors.push("duplicate lesson key");
+console.log(`Course: ${units.length} units, ${lessons.length} lessons, ${units.length} tests`);
 
 if (process.argv.includes("--list")) for (const t of topics) for (const q of t.questions) console.log(`${t.id}\t${solved(q)}`);
 console.log(`${sentences} questions use whole sentences, ${retype} can be retyped from a broken version`);

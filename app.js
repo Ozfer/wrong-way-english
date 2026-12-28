@@ -1,5 +1,6 @@
 const { parseBank, solved, clean, words, drill, decoys, broken, matches, reason, diff } = globalThis.Grammar;
 const topics = parseBank(window.BANK);
+const { units, steps } = Course.buildCourse(topics);
 const all = topics.flatMap((t) => t.questions);
 const app = document.getElementById("app");
 const ROUND = 10;
@@ -12,7 +13,7 @@ const VIBES = {
 
 /* ---------- saved progress ---------- */
 const KEY = "wrong-way-english";
-let save = { seen: {}, roast: true, easy: false };
+let save = { seen: {}, roast: true, easy: false, done: {}, streak: { last: "", days: 0 }, active: null };
 try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
 // seen[id] = [was the latest answer right (1 or 0), time of that answer]
@@ -68,8 +69,10 @@ function home() {
     <section class="sign">
       <h1>Wrong Way English</h1>
       <p>Tough drills for modern American English. Get one wrong and you'll find out exactly why.</p>
-      <button class="btn go" data-mix>${started ? "Grill me again" : "Grill me"}: ${ROUND} questions</button>
+      <button class="btn go" data-course>${doneCount() ? "Continue the course" : "Start the course"}</button>
+      <p class="under">${doneCount() ? `${doneCount()} of ${steps.length} lessons done${streakNow() ? `, ${streakText()}` : ""}` : "Short lessons, easiest first. It saves your place."}</p>
     </section>
+    <div class="stack"><button class="btn" data-mix>Quick grill: ${ROUND} random questions</button></div>
     ${missed ? `<div class="stack"><button class="btn" data-missed>Fix my mistakes (${missed})</button></div>` : ""}
     ${started ? `<p class="note">You have ${right} of ${all.length} questions right.</p>` : ""}
     <label class="switch"><input type="checkbox" data-roast ${save.roast ? "checked" : ""}><span>Roast my wrong answers (pirate, medieval, caveman)</span></label>
@@ -91,6 +94,7 @@ function home() {
   app.querySelector(".search").addEventListener("input", (e) => draw(e.target.value));
   app.querySelector("[data-roast]").addEventListener("change", (e) => { save.roast = e.target.checked; store(); });
   app.querySelector("[data-easy]").addEventListener("change", (e) => { save.easy = e.target.checked; store(); });
+  on("[data-course]", () => { location.hash = "/course"; });
   on("[data-mix]", () => start(mixed(), { again: mixed }));
   on("[data-missed]", () => start(pick(all.filter(isMissed), ROUND), { again: mixed }));
 }
@@ -118,6 +122,7 @@ function start(questions, opts) {
 }
 
 function ask() {
+  keepPlace(round.at);
   const q = round.queue[round.at];
   if (!q) return results();
   const d = save.easy ? null : drill(q);
@@ -158,13 +163,13 @@ const header = (q, retry) => `
       <div class="bar"><i style="width:${(100 * round.at) / round.queue.length}%"></i></div>
       <span class="count">${round.at + 1}/${round.queue.length}</span></div>
     <div class="exit">${retry ? "Second try" : "Topic " + q.topic.number}</div>`;
-const onQuit = () => on("[data-quit]", () => { round = null; location.hash = "/"; });
+const onQuit = () => on("[data-quit]", () => { const lesson = round.step; round = null; location.hash = lesson ? "/course" : "/"; });
 
 /* ---------- whole-sentence drills ---------- */
 // First meeting: build it from scrambled words (or retype it, for half of the find-the-mistake ones).
 // After you've seen it: always retype a broken version.
 function askSentence(q, d) {
-  const flawed = broken(d), typing = flawed && (save.seen[q.id] || (q.type === "tap" && q.id.charCodeAt(q.id.length - 1) % 2));
+  const flawed = broken(d), typing = flawed && (save.seen[q.id] || (!round.step && q.type === "tap" && q.id.charCodeAt(q.id.length - 1) % 2));
   const end = d.target.match(/[.!?]+$/)[0];
   const context = d.context ? `<p class="context">${esc(d.context)}</p>` : "";
   const hint = `<details class="rule" data-hint><summary>Need a hint?</summary><p><b>${esc(q.topic.title)}.</b> ${esc(q.topic.rule)}</p></details>`;
@@ -214,10 +219,13 @@ function gradeSentence(q, d, text, flawed) {
     else if ([...words(text)].map(clean).sort().join() === words(d.target).map(clean).sort().join()) body += "<p>You have the right words in the wrong order.</p>";
     if (hit && hit.option.text) body += `<p><b>${esc(hit.option.text)}:</b> ${esc(hit.option.why)}</p>`;
   }
-  body += `<p><b>${esc(d.target)}</b></p><p>${esc(whyRight(q))}</p>`;
+  // Both sentences together, so it's easy to judge "Mine is correct too".
+  const compare = ok ? `<p><b>${esc(d.target)}</b></p>`
+    : `<dl class="compare"><dt>Your answer</dt><dd>${esc(text)}</dd><dt>Correct answer</dt><dd>${esc(d.target)}</dd></dl>${copied ? "" : '<button class="link" data-appeal>Mine is correct too</button>'}`;
+  body = compare + body + `<p>${esc(whyRight(q))}</p>`;
   const others = q.type === "choose" ? q.options.filter((o) => !o.right && o !== hit?.option) : [];
   if (others.length) body += `<ul class="others">${others.map((o) => `<li><b>${esc(o.text)}:</b> ${esc(o.why)}</li>`).join("")}</ul>`;
-  finish(q, ok, sign, body, !ok && !copied);
+  finish(q, ok, sign, body);
 }
 
 const markup = (before, wrong, right, after) =>
@@ -250,30 +258,32 @@ function grade(q, ok, answer) {
   body += `<p>${q.type === "choose" ? `<b>${esc(good.text)}:</b> ` : ""}${esc(good.why)}</p>`;
   const others = q.type === "choose" ? q.options.filter((o) => !o.right && o !== answer) : [];
   if (others.length) body += `<ul class="others">${others.map((o) => `<li><b>${esc(o.text)}:</b> ${esc(o.why)}</li>`).join("")}</ul>`;
-  finish(q, ok, sign, body, false);
+  finish(q, ok, sign, body);
 }
 
-// Saves the result and shows the verdict. "appeal" offers a way out when a different sentence was also fine.
-function finish(q, ok, sign, body, appeal) {
+// Saves the result and shows the verdict.
+function finish(q, ok, sign, body) {
   const first = round.at < round.total;
   save.seen[q.id] = [ok ? 1 : 0, Date.now()];
   store();
-  if (!ok && first) {
-    round.misses.push(q);
-    round.queue.push(q); // it comes back at the end
-  }
+  // A missed question comes back at the end. In the course, it keeps coming back until it's right.
+  const requeue = !ok && (first || round.step);
+  if (!ok && first) round.misses.push(q);
+  if (requeue) round.queue.push(q);
+  keepPlace(round.at + 1);
   app.querySelector("[data-sign]").innerHTML = sign;
   app.querySelector("[data-task]").remove();
   app.querySelector("[data-controls]").innerHTML = `
     <section class="verdict ${ok ? "" : "no"}" tabindex="-1"><h2>${ok ? "Right" : "Wrong way"}</h2>${body}
-      <details class="rule"><summary>The rule: ${esc(q.topic.title)}</summary><p>${esc(q.topic.rule)}</p></details>
-      ${appeal ? '<button class="link" data-appeal>Mine is correct too</button>' : ""}</section>
+      <details class="rule"><summary>The rule: ${esc(q.topic.title)}</summary><p>${esc(q.topic.rule)}</p></details></section>
     <div class="dock"><div>${canSpeak ? '<button class="btn hear" data-hear>Hear it</button>' : ""}<button class="btn go" data-next>Next</button></div></div>`;
   on("[data-appeal]", (el) => {
     save.seen[q.id] = [1, Date.now()];
     store();
-    if (first) { round.misses.pop(); round.queue.pop(); }
-    el.outerHTML = "<p>OK, counted as right.</p>";
+    if (first) round.misses.pop();
+    if (requeue) round.queue.pop();
+    keepPlace(round.at + 1);
+    el.outerHTML = "<p class=\"counted\">OK, counted as right.</p>";
   });
   on("[data-hear]", () => speak(solved(q)));
   on("[data-next]", () => { if (canSpeak) speechSynthesis.cancel(); round.at++; ask(); });
@@ -283,6 +293,7 @@ function finish(q, ok, sign, body, appeal) {
 }
 
 function results() {
+  if (round.step) return lessonDone();
   const { total, misses, topic, again } = round, right = total - misses.length;
   const line = misses.length === 0 ? "Clean sweep. You sound like you grew up here."
     : right / total >= 0.7 ? "Solid. Clean up the ones below and you're set."
@@ -297,6 +308,138 @@ function results() {
   on("[data-home]", () => { round = null; location.hash = "/"; });
 }
 
+/* ---------- the course ---------- */
+const doneCount = () => steps.filter((s) => save.done[s.key]).length;
+const nextStep = () => steps.find((s) => !save.done[s.key]);
+const stepName = (s) => (s.test ? `Unit ${s.unit.number} test` : s.topic.title + (s.parts > 1 ? ` (${s.part} of ${s.parts})` : ""));
+
+// Days are counted on the phone's own calendar.
+const dayKey = (ago = 0) => { const d = new Date(); d.setDate(d.getDate() - ago); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const streakNow = () => ([dayKey(), dayKey(1)].includes(save.streak.last) ? save.streak.days : 0);
+const streakText = () => `${streakNow()} day${streakNow() === 1 ? "" : "s"} in a row`;
+
+// Remembers the exact question, so closing the page in the middle of a lesson loses nothing.
+function keepPlace(at) {
+  if (!round.step) return;
+  save.active = { key: round.step.key, queue: round.queue.map((q) => q.id), at, total: round.total, misses: round.misses.map((q) => q.id) };
+  store();
+}
+function resume() {
+  const a = save.active, step = a && steps.find((s) => s.key === a.key);
+  const find = (ids) => ids.map((id) => all.find((q) => q.id === id));
+  const queue = step ? find(a.queue) : [];
+  if (!queue.length || queue.includes(undefined)) { save.active = null; store(); return false; } // the questions changed
+  round = { step, queue, at: a.at, total: a.total, misses: find(a.misses) };
+  return true;
+}
+
+function beginStep(step) {
+  let questions;
+  if (step.test) questions = shuffle(step.questions).slice(0, Course.TEST_SIZE);
+  else {
+    // Two questions from earlier lessons first, so old rules don't fade.
+    const earlier = steps.slice(0, step.at).filter((s) => !s.test && save.done[s.key]).flatMap((s) => s.questions);
+    questions = [...pick(earlier, 2), ...step.questions];
+  }
+  start(questions, { step });
+}
+
+function coursePage() {
+  const next = nextStep(), active = save.active && steps.find((s) => s.key === save.active.key);
+  const row = (s) => {
+    const done = save.done[s.key], here = s === next;
+    return `<li class="${done ? "done" : here ? "here" : ""}"><button data-step="${s.at}" ${done || here ? "" : "disabled"}><span class="dot" aria-hidden="true">${done ? "✓" : ""}</span><span>${esc(stepName(s))}</span><span class="score">${done ? "Done" : here ? "Next" : ""}</span></button></li>`;
+  };
+  show(`
+    <div class="top"><button class="link" data-home>Home</button><span class="count">${streakNow() ? streakText() : ""}</span></div>
+    <section class="sign"><h1>${next ? "The course" : "You finished the course"}</h1>
+      <p>${doneCount()} of ${steps.length} lessons done</p>
+      <div class="bar"><i style="width:${(100 * doneCount()) / steps.length}%"></i></div>
+      ${active ? `<button class="btn go" data-resume>Pick up where you left off: ${esc(stepName(active))}</button>`
+        : next ? `<button class="btn go" data-step="${next.at}">${doneCount() ? "Next" : "Start"}: ${esc(stepName(next))}</button>` : "<p>Every lesson is done. Tap any of them to practice again.</p>"}
+    </section>
+    ${units.map((u) => {
+      const n = u.steps.filter((s) => save.done[s.key]).length, test = u.steps.at(-1);
+      return `<details class="unit" ${next?.unit === u ? "open" : ""}><summary><span><b>Unit ${u.number}: ${esc(u.title)}</b></span><span class="score ${n === u.steps.length ? "full" : ""}">${n}/${u.steps.length}</span></summary>
+        <ol class="road">${u.steps.map(row).join("")}</ol>
+        ${save.done[test.key] ? "" : `<button class="link" data-skip="${test.at}">Know this already? Take the test to skip Unit ${u.number}</button>`}</details>`;
+    }).join("")}
+    <h2>Move your progress</h2>
+    <p class="note first">Progress is saved in this browser only. If you clear your browser data, it's gone. Save a backup to keep it safe or move it to another phone.</p>
+    <div class="stack"><button class="btn" data-backup>Save a backup file</button>
+      <button class="btn" data-restore>Load a backup file</button><input type="file" accept=".json,application/json" hidden></div>
+    <p class="note" data-status role="status"></p>`);
+  on("[data-home]", () => { location.hash = "/"; });
+  const carryOn = () => { if (resume()) location.hash = "/quiz"; else coursePage(); };
+  on("[data-resume]", carryOn);
+  on("[data-step], [data-skip]", (el) => {
+    const i = el.dataset.step ?? el.dataset.skip;
+    if (save.active?.key === steps[i].key) carryOn(); else location.hash = "/lesson/" + i;
+  });
+  on("[data-backup]", backup);
+  const file = app.querySelector("input[type=file]");
+  on("[data-restore]", () => file.click());
+  file.addEventListener("change", () => restore(file.files[0]));
+}
+
+function lessonPage(step) {
+  const again = save.done[step.key];
+  show(`
+    <div class="top"><button class="link" data-back>Back to the course</button></div>
+    <div class="exit">Unit ${step.unit.number}</div>
+    <section class="sign"><h1>${esc(stepName(step))}</h1>
+      <p>${step.test ? `${Course.TEST_SIZE} questions from the whole unit. Get ${Math.ceil(Course.TEST_SIZE * Course.PASS)} right the first time to pass.` : esc(step.topic.rule)}</p>
+      <button class="btn go" data-go>${again ? "Practice again" : step.test ? "Start the test" : "Start the lesson"}</button></section>`);
+  on("[data-back]", () => { location.hash = "/course"; });
+  on("[data-go]", () => beginStep(step));
+}
+
+function lessonDone() {
+  const { step, total, misses } = round, right = total - misses.length;
+  const passed = !step.test || right >= Math.ceil(total * Course.PASS);
+  if (passed) {
+    save.done[step.key] = 1;
+    if (step.test) step.unit.steps.forEach((s) => { save.done[s.key] = 1; }); // passing the test covers the unit
+  }
+  if (save.streak.last !== dayKey()) save.streak = { last: dayKey(), days: streakNow() + 1 };
+  save.active = null;
+  store();
+  round = null;
+  const next = nextStep();
+  show(`
+    <section class="sign"><h1>${step.test ? (passed ? `Unit ${step.unit.number} passed` : "Not yet") : "Lesson done"}</h1>
+      <p>${right} of ${total} right the first time. ${streakText()}.</p>
+      ${passed ? "" : `<p>You need ${Math.ceil(total * Course.PASS)} to pass. Read these, then try again.</p>`}
+      <button class="btn go" data-next-step>${!passed ? "Try the test again" : next ? `Next: ${esc(stepName(next))}` : "See the whole course"}</button></section>
+    <div class="stack"><button class="btn" data-stop>Stop here for now</button></div>
+    ${misses.length ? `<h2>What you missed</h2><ul class="missed">${misses.map((q) => `<li><b>${esc(solved(q))}</b>${esc(whyRight(q))}</li>`).join("")}</ul>` : ""}`);
+  on("[data-next-step]", () => { location.hash = !passed ? "/lesson/" + step.at : next ? "/lesson/" + next.at : "/course"; });
+  on("[data-stop]", () => { location.hash = "/course"; });
+}
+
+function backup() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: KEY, save })], { type: "application/json" }));
+  a.download = "wrong-way-english-progress.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+async function restore(file) {
+  if (!file) return;
+  const say = (text) => { const p = app.querySelector("[data-status]"); if (p) p.textContent = text; };
+  let data;
+  try { data = JSON.parse(await file.text()); } catch {}
+  const s = data?.app === KEY && data.save;
+  const plain = (x) => x && typeof x === "object" && !Array.isArray(x);
+  if (!s || !plain(s.seen) || !plain(s.done) || !Number.isInteger(s.streak?.days)) return say("That isn't a backup from this site. Pick the file named wrong-way-english-progress.json.");
+  const count = Object.keys(s.done).length;
+  if (doneCount() && !confirm(`Replace the progress on this phone (${doneCount()} lessons) with the backup (${count} lessons)?`)) return;
+  save = { seen: s.seen, done: s.done, streak: { last: String(s.streak.last), days: s.streak.days }, roast: !!s.roast, easy: !!s.easy, active: null };
+  store();
+  coursePage();
+  say("Backup loaded.");
+}
+
 /* ---------- keyboard: 1 to 4 picks an answer ---------- */
 addEventListener("keydown", (e) => {
   if (e.target.matches("input, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -308,7 +451,9 @@ function route() {
   const [, page, id] = location.hash.split("/");
   const t = page === "topic" && topics.find((x) => x.id === id);
   if (t) topicPage(t);
-  else if (page === "quiz" && round) ask();
+  else if (page === "course") coursePage();
+  else if (page === "lesson" && steps[id]) lessonPage(steps[id]);
+  else if (page === "quiz" && (round || resume())) ask();
   else home();
 }
 addEventListener("hashchange", route);
