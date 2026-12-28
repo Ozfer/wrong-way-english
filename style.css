@@ -1,0 +1,79 @@
+:root {
+  --road: #e8ebea; --plate: #fff; --ink: #16191a; --soft: #525b5e; --line: #c3cac9;
+  --green: #00593f; --green-text: #00593f; --red: #b3131b; --yellow: #ffcc00;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --road: #1a1d1f; --plate: #282d2f; --ink: #f1f4f3; --soft: #adb7b8; --line: #454d50; --green-text: #7fd6b4; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--road); color: var(--ink); font: 400 17px/1.45 Overpass, "Helvetica Neue", Arial, sans-serif; overflow-wrap: break-word; }
+main { max-width: 620px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 120px; outline: none; }
+h1, h2, h3, p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #2476d2; outline-offset: 3px; }
+
+/* Highway sign: used for the thing you're working on right now */
+.exit { display: table; margin: 0 14px 0 auto; padding: 7px 14px 4px; background: var(--green); color: #fff; border: 2px solid #fff; border-bottom: 0; border-radius: 9px 9px 0 0; font-weight: 800; font-size: 15px; box-shadow: 0 0 0 3px var(--green); }
+.sign { position: relative; background: var(--green); color: #fff; border: 2px solid #fff; border-radius: 14px; box-shadow: 0 0 0 4px var(--green); padding: 22px 18px 18px; margin: 4px; }
+.sign h1 { font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -.01em; }
+.sign p { margin-top: 10px; }
+.big { font-size: 25px; line-height: 1.35; font-weight: 600; }
+.gap { display: inline-block; min-width: 64px; border-bottom: 3px solid var(--yellow); }
+
+.btn { display: block; width: 100%; min-height: 54px; padding: 14px 18px 11px; border: 2px solid var(--ink); border-radius: 10px; background: var(--plate); font-weight: 800; font-size: 18px; text-align: center; }
+.btn.go { background: var(--yellow); color: #16191a; border-color: #16191a; }
+.sign .btn { margin-top: 16px; }
+.stack { display: grid; gap: 10px; margin-top: 18px; }
+.link { background: none; border: 0; padding: 12px 4px; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.top .link { margin: -8px 0; }
+.bar { flex: 1; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--green-text); }
+.count { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.search { width: 100%; min-height: 50px; padding: 12px 14px 9px; margin-top: 28px; border: 2px solid var(--line); border-radius: 10px; background: var(--plate); font-size: 17px; }
+h2 { font-size: 20px; font-weight: 800; margin: 28px 0 8px; }
+.topics { list-style: none; margin: 0; padding: 0; background: var(--plate); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.topics li + li { border-top: 1px solid var(--line); }
+.topics button { display: grid; grid-template-columns: 38px 1fr auto; gap: 8px; align-items: baseline; width: 100%; min-height: 52px; padding: 14px 14px 11px; background: none; border: 0; text-align: left; }
+.topics button:focus-visible { outline-offset: -3px; }
+.num { font-weight: 800; color: var(--green-text); font-variant-numeric: tabular-nums; }
+.score { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.score.full { color: var(--green-text); font-weight: 800; }
+.note { color: var(--soft); margin-top: 14px; }
+.switch { display: flex; gap: 12px; align-items: center; min-height: 48px; margin-top: 22px; }
+.switch input { width: 24px; height: 24px; flex: none; accent-color: var(--green); }
+
+.task .score { font-weight: 400; margin-left: 6px; }
+.task { font-weight: 600; margin: 20px 4px 10px; }
+.opt { text-align: left; font-weight: 600; border-color: var(--line); }
+.words { display: flex; flex-wrap: wrap; gap: 8px; }
+.words button { min-height: 48px; min-width: 44px; padding: 11px 12px 8px; font-size: 21px; font-weight: 600; color: #16191a; background: #fff; border: 0; border-radius: 8px; }
+.words button:focus-visible { outline-color: var(--yellow); }
+.typed { width: 100%; min-height: 56px; padding: 13px 14px 9px; font-size: 21px; font-weight: 600; background: var(--plate); border: 2px solid var(--ink); border-radius: 10px; }
+
+s { text-decoration-thickness: 3px; text-decoration-color: #ff8d8d; opacity: .85; }
+.fix { -webkit-box-decoration-break: clone; box-decoration-break: clone; background: #fff; color: #00593f; border-radius: 5px; padding: 3px 7px 0; font-weight: 800; }
+.verdict { margin: 16px 4px 0; border-radius: 12px; padding: 16px; background: var(--plate); border: 3px solid var(--green-text); }
+.verdict.no { border-color: var(--red); }
+.verdict h2 { margin: 0 0 8px; font-size: 24px; color: var(--green-text); }
+.verdict.no h2 { display: inline-block; background: var(--red); color: #fff; border-radius: 6px; padding: 8px 12px 4px; line-height: 1.1; }
+.verdict p + p { margin-top: 10px; }
+.vibe { display: table; margin: 4px 0 10px; background: var(--yellow); color: #16191a; font-weight: 800; border-radius: 6px; padding: 6px 10px 3px; }
+.others { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; }
+.others li + li { margin-top: 10px; }
+.rule { margin-top: 14px; }
+.rule summary { font-weight: 600; min-height: 44px; padding-top: 11px; cursor: pointer; }
+.dock { position: fixed; inset: auto 0 0; background: var(--road); border-top: 1px solid var(--line); padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+.dock > div { max-width: 588px; margin: 0 auto; display: flex; gap: 10px; }
+.dock .btn { flex: 2; }
+.dock .hear { flex: 1; }
+.missed { margin: 0; padding: 0; list-style: none; }
+.missed li { background: var(--plate); border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 12px; }
+.missed li + li { margin-top: 10px; }
+.missed b { display: block; font-size: 19px; margin-bottom: 4px; }
+@media (max-width: 350px) { .big { font-size: 22px; } .sign h1 { font-size: 29px; } }

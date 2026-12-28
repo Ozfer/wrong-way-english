@@ -1,0 +1,42 @@
+// Run with: node tests/check.cjs
+const fs = require("fs"), path = require("path");
+const root = path.join(__dirname, "..");
+globalThis.window = globalThis;
+for (const f of fs.readdirSync(path.join(root, "bank")).sort()) require(path.join(root, "bank", f));
+require(path.join(root, "parse.js"));
+const { parseBank, solved, fill } = globalThis.Grammar;
+const topics = parseBank(globalThis.BANK), errors = [], ids = new Set();
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+for (const f of fs.readdirSync(path.join(root, "bank"))) if (!html.includes("bank/" + f)) errors.push("index.html doesn't load " + f);
+
+const counts = { choose: 0, tap: 0, type: 0 };
+let reasons = 0;
+for (const t of topics) for (const q of t.questions) {
+  const bad = (m) => errors.push(`${t.id}: ${m}: ${q.prompt || q.before + q.wrong + q.after}`);
+  counts[q.type]++;
+  if (ids.has(q.id)) bad("duplicate question"); ids.add(q.id);
+  if (q.type === "choose") {
+    if (q.options.filter((o) => o.right).length !== 1) bad("needs exactly one right answer");
+    if (q.options.length < 2 || q.options.length > 4) bad("needs 2 to 4 options");
+    if (new Set(q.options.map((o) => fill(q, o.text))).size !== q.options.length) bad("two options make the same sentence");
+    for (const o of q.options) { if (o.why.length < 10) bad("reason too short"); if (!o.right) { reasons++; if (!".cmprtb".includes(o.vibe) || o.vibe.length !== 1) bad("unknown vibe"); } }
+  }
+  if (q.type !== "tap" && (q.prompt.match(/___/g) || []).length > 1) bad("too many blanks");
+  if (/___|\[|\]|\(no word\)|\(delete\)| {2}/.test(solved(q))) bad("unfinished sentence");
+}
+if (new Set(topics.map((t) => t.id)).size !== topics.length) errors.push("duplicate topic id");
+
+// The 145-subject checklist, by number. Each subject must point to a topic that teaches it.
+const map = `1-4 continuous;5 past-regular;6 past-continuous;7-8 present-perfect;9-10 perfect-continuous;11-12 for-since-ago;13-14 present-perfect;15 past-perfect;16 perfect-continuous;17 have-got;18 used-to;19-23 future;24 future-forms;25 future-forms;26 able-may-might;27 modal-past;28-30 able-may-might;31-32 modals;33-34 better-time;35 better-time;36 conditionals;37 requests;38-40 conditionals;41 wish;42 passive;43-45 passive-more;46 causative;47-48 reported;49 questions;50 reported;51 auxiliaries;52 tags;53-55 gerund-infinitive;56-59 ing-or-to;60 prep-ing;61 used-to;62-63 prep-ing;64-66 purpose;67-68 see-doing;69-70 uncountable;71 a-an;72-73 the;74-75 zero-article;76-78 the-names;79 plurals;80 noun-noun;81 possessives;82 reflexive;83 of-mine;84 it-there;85-86 some-any-more;87 quantifiers;88-91 all-both;92 relative;93-96 relative-more;97 see-doing;98-99 adjectives;100-101 adverbs;102-103 too-enough;104 degree-even;105 comparatives;106-107 compare-more;108 comparatives;109-110 word-order;111 past-of-have-perfect;112 degree-even;113 connectors;114-115 conditions-more;116-118 like-as;119-120 conditions-more;121 prep-time;122 time-place-more;123-125 prep-place;126-128 time-place-more;129-131 noun-adj-prep;132-136 verb-prep-more;137 phrasal;138-139 phrasal-in-out;140-141 phrasal-on-off;142-144 phrasal-up-down;145 phrasal-away-back`;
+const covered = new Set();
+for (const entry of map.split(";")) {
+  const [range, id] = entry.trim().split(" "), [a, b = a] = range.split("-").map(Number);
+  if (!topics.some((t) => t.id === id)) errors.push("checklist points to a missing topic: " + id);
+  for (let i = a; i <= b; i++) covered.add(i);
+}
+for (let i = 1; i <= 145; i++) if (!covered.has(i)) errors.push("checklist subject not covered: " + i);
+
+if (process.argv.includes("--list")) for (const t of topics) for (const q of t.questions) console.log(`${t.id}\t${solved(q)}`);
+console.log(`${topics.length} topics, ${ids.size} questions`, counts, `${reasons} explained wrong answers`);
+if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+console.log("All checks passed");
