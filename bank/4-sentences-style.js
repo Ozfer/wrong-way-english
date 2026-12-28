@@ -130,7 +130,7 @@
 - so | . | "So" goes with an adjective alone: "The movie was so good!"
 - such | c | "A" is missing.
 - so a | t | It's "such a."
-! I love you [too much]! | so much | "Too much" means it's a problem. "So much" is the loving version.
+! Thank you [too much]! | so much | "Too much" means it's a problem. For thanks, it's "so much."
 ? I ___ like it.
 + really | "Really" works with verbs.
 - very | t | "Very" only goes with adjectives and adverbs. You can say "I like it very much."

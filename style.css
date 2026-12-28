@@ -77,3 +77,14 @@ s { text-decoration-thickness: 3px; text-decoration-color: #ff8d8d; opacity: .85
 .missed li + li { margin-top: 10px; }
 .missed b { display: block; font-size: 19px; margin-bottom: 4px; }
 @media (max-width: 350px) { .big { font-size: 22px; } .sign h1 { font-size: 29px; } }
+
+/* Whole-sentence drills */
+.context { margin: 0 0 14px !important; font-weight: 400; }
+.line { min-height: 48px; align-items: center; }
+.line .empty { opacity: .85; }
+.line .end { font-size: 25px; font-weight: 800; }
+.tiles button { color: var(--ink); background: var(--plate); border: 2px solid var(--line); }
+.tiles button:disabled { opacity: .25; cursor: default; }
+.btn:disabled { opacity: .45; cursor: default; }
+textarea.typed { display: block; resize: none; line-height: 1.35; }
+.tight { margin-top: 4px; }

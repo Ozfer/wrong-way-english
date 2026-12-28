@@ -4,8 +4,9 @@ Grammar drills for modern American English, built for phones. Every wrong answer
 
 **Use it: https://ozfer.github.io/wrong-way-english/**
 
-- 85 topics and 572 questions, from plurals and articles to conditionals and phrasal verbs
-- Pick an answer, tap the mistake, or type the right form
+- 89 topics and 827 questions, from plurals and articles to conditionals and phrasal verbs
+- Build whole sentences from scrambled words with tempting extras, or retype a broken sentence correctly
+- Easy mode switches to multiple choice
 - Missed questions come back at the end of the round, and again in later rounds
 - Optional roasts for sentences that sound like a pirate, a poet, or a caveman
 - Progress is saved on your own phone. There are no accounts and no tracking.
@@ -21,6 +22,7 @@ There's nothing to install or build. Serve the folder and open it:
 Questions are plain text in `bank/`. Each line starts with a marker:
 
     # id | Group | Title | Rule
+    @ id of a topic that already exists, to add more questions to it
     ? Question with a ___ blank, or a prompt with no blank
     + right answer | why it's right
     - wrong answer | roast | why it's wrong

@@ -1,4 +1,4 @@
-const { parseBank, solved, fill, clean } = globalThis.Grammar;
+const { parseBank, solved, clean, words, drill, decoys, broken, matches, reason, diff } = globalThis.Grammar;
 const topics = parseBank(window.BANK);
 const all = topics.flatMap((t) => t.questions);
 const app = document.getElementById("app");
@@ -12,7 +12,7 @@ const VIBES = {
 
 /* ---------- saved progress ---------- */
 const KEY = "wrong-way-english";
-let save = { seen: {}, roast: true };
+let save = { seen: {}, roast: true, easy: false };
 try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
 // seen[id] = [was the latest answer right (1 or 0), time of that answer]
@@ -73,6 +73,7 @@ function home() {
     ${missed ? `<div class="stack"><button class="btn" data-missed>Fix my mistakes (${missed})</button></div>` : ""}
     ${started ? `<p class="note">You have ${right} of ${all.length} questions right.</p>` : ""}
     <label class="switch"><input type="checkbox" data-roast ${save.roast ? "checked" : ""}><span>Roast my wrong answers (pirate, medieval, caveman)</span></label>
+    <label class="switch tight"><input type="checkbox" data-easy ${save.easy ? "checked" : ""}><span>Easy mode: multiple choice instead of whole sentences</span></label>
     <input class="search" type="search" placeholder="Find a topic, like past tense" aria-label="Find a topic">
     <div data-list></div>`);
   const list = app.querySelector("[data-list]");
@@ -89,6 +90,7 @@ function home() {
   draw("");
   app.querySelector(".search").addEventListener("input", (e) => draw(e.target.value));
   app.querySelector("[data-roast]").addEventListener("change", (e) => { save.roast = e.target.checked; store(); });
+  app.querySelector("[data-easy]").addEventListener("change", (e) => { save.easy = e.target.checked; store(); });
   on("[data-mix]", () => start(mixed(), { again: mixed }));
   on("[data-missed]", () => start(pick(all.filter(isMissed), ROUND), { again: mixed }));
 }
@@ -118,6 +120,8 @@ function start(questions, opts) {
 function ask() {
   const q = round.queue[round.at];
   if (!q) return results();
+  const d = save.easy ? null : drill(q);
+  if (d) return askSentence(q, d);
   const retry = round.at >= round.total;
   const label = { choose: q.prompt?.includes("___") ? "Fill in the blank" : "Pick the best one", tap: "Tap the mistake", type: "Type the correct form" }[q.type];
   let sign, controls = "";
@@ -135,15 +139,11 @@ function ask() {
   } else if (q.type === "type") {
     controls = `<form class="stack"><input class="typed" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn go">Check</button></form>`;
   }
-  show(`
-    <div class="top"><button class="link" data-quit>Quit</button>
-      <div class="bar"><i style="width:${(100 * round.at) / round.queue.length}%"></i></div>
-      <span class="count">${round.at + 1}/${round.queue.length}</span></div>
-    <div class="exit">${retry ? "Second try" : "Topic " + q.topic.number}</div>
+  show(`${header(q, retry)}
     <section class="sign" data-sign>${sign}</section>
     <p class="task" data-task>${label} <span class="score">${esc(q.topic.title)}</span></p>
     <div data-controls>${controls}</div>`);
-  on("[data-quit]", () => { round = null; location.hash = "/"; });
+  onQuit();
   on("[data-opt]", (el) => { const o = round.options[el.dataset.opt]; grade(q, !!o.right, o); });
   on("[data-word]", (el) => grade(q, "bad" in el.dataset, { text: el.textContent }));
   app.querySelector("form")?.addEventListener("submit", (e) => {
@@ -153,17 +153,77 @@ function ask() {
   });
 }
 
+const header = (q, retry) => `
+    <div class="top"><button class="link" data-quit>Quit</button>
+      <div class="bar"><i style="width:${(100 * round.at) / round.queue.length}%"></i></div>
+      <span class="count">${round.at + 1}/${round.queue.length}</span></div>
+    <div class="exit">${retry ? "Second try" : "Topic " + q.topic.number}</div>`;
+const onQuit = () => on("[data-quit]", () => { round = null; location.hash = "/"; });
+
+/* ---------- whole-sentence drills ---------- */
+// First meeting: build it from scrambled words (or retype it, for half of the find-the-mistake ones).
+// After you've seen it: always retype a broken version.
+function askSentence(q, d) {
+  const flawed = broken(d), typing = flawed && (save.seen[q.id] || (q.type === "tap" && q.id.charCodeAt(q.id.length - 1) % 2));
+  const end = d.target.match(/[.!?]+$/)[0];
+  const context = d.context ? `<p class="context">${esc(d.context)}</p>` : "";
+  const hint = `<details class="rule" data-hint><summary>Need a hint?</summary><p><b>${esc(q.topic.title)}.</b> ${esc(q.topic.rule)}</p></details>`;
+  const sign = typing ? `${context}<div class="big">${esc(flawed.text)}</div>`
+    : `${context}<div class="words line" data-line aria-label="Your sentence" aria-live="polite"></div>`;
+  const controls = typing
+    ? `<form class="stack"><textarea class="typed" rows="3" aria-label="Your corrected sentence" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></textarea><button class="btn go">Check</button></form>`
+    : `<div class="words tiles" data-tiles></div><div class="stack"><button class="btn go" data-check disabled>Check</button></div>`;
+  show(`${header(q, round.at >= round.total)}
+    <section class="sign" data-sign>${sign}</section>
+    <p class="task" data-task>${typing ? "This is wrong. Type the whole sentence the right way." : "Build the sentence. Some of these words don't belong."}</p>
+    <div data-controls>${controls}${hint}</div>`);
+  onQuit();
+
+  if (typing) {
+    const box = app.querySelector(".typed"), form = app.querySelector("form");
+    form.addEventListener("submit", (e) => { e.preventDefault(); if (box.value.trim()) gradeSentence(q, d, box.value.trim(), flawed); });
+    box.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); form.requestSubmit(); } });
+    return;
+  }
+  const tiles = shuffle([...words(d.target), ...decoys(d)]), placed = [];
+  const draw = (focus) => {
+    app.querySelector("[data-line]").innerHTML = placed.map((t, i) => `<button data-out="${i}">${esc(tiles[t])}</button>`).join("") + (placed.length ? `<span class="end">${end}</span>` : '<span class="empty">Tap words below to put them here</span>');
+    app.querySelector("[data-tiles]").innerHTML = tiles.map((w, t) => `<button data-in="${t}" ${placed.includes(t) ? "disabled" : ""}>${esc(w)}</button>`).join("");
+    app.querySelector("[data-check]").disabled = !placed.length;
+    on("[data-in]", (el) => { placed.push(+el.dataset.in); draw(); });
+    on("[data-out]", (el) => { placed.splice(+el.dataset.out, 1); draw(); });
+    if (focus !== false) app.querySelector("[data-tiles] button:not(:disabled)")?.focus({ preventScroll: true });
+  };
+  draw(false);
+  on("[data-check]", () => gradeSentence(q, d, placed.map((t) => tiles[t]).join(" ") + end, null));
+}
+
+function gradeSentence(q, d, text, flawed) {
+  const ok = matches(d, text);
+  const copied = !ok && flawed && clean(text) === clean(flawed.text);
+  const parts = diff(text, d.target), end = d.target.match(/[.!?]+$/)[0];
+  const sign = (d.context ? `<p class="context">${esc(d.context)}</p>` : "") + (ok ? `<div class="big">${esc(d.target)}</div>`
+    : `<div class="big">${parts.map(([kind, w]) => (kind === "same" ? esc(w) : kind === "extra" ? `<s>${esc(w)}</s>` : `<span class="fix">${esc(w)}</span>`)).join(" ")}${end}</div>`);
+
+  const hit = ok ? null : reason(d, text);
+  let body = "";
+  if (!ok) {
+    if (save.roast && hit?.exact && VIBES[hit.option.vibe]) body += `<span class="vibe">${VIBES[hit.option.vibe]}</span>`;
+    if (copied) body += "<p>That's the broken sentence again. Something in it has to change.</p>";
+    else if (parts.every(([kind]) => kind === "same")) body += "<p>The words are right. Check the capitals, commas, and apostrophes.</p>";
+    else if ([...words(text)].map(clean).sort().join() === words(d.target).map(clean).sort().join()) body += "<p>You have the right words in the wrong order.</p>";
+    if (hit && hit.option.text) body += `<p><b>${esc(hit.option.text)}:</b> ${esc(hit.option.why)}</p>`;
+  }
+  body += `<p><b>${esc(d.target)}</b></p><p>${esc(whyRight(q))}</p>`;
+  const others = q.type === "choose" ? q.options.filter((o) => !o.right && o !== hit?.option) : [];
+  if (others.length) body += `<ul class="others">${others.map((o) => `<li><b>${esc(o.text)}:</b> ${esc(o.why)}</li>`).join("")}</ul>`;
+  finish(q, ok, sign, body, !ok && !copied);
+}
+
 const markup = (before, wrong, right, after) =>
   `<div class="big">${esc(before)}${wrong ? `<s>${esc(wrong)}</s> ` : ""}${right ? `<span class="fix">${esc(right)}</span>` : ""}${esc(after)}</div>`;
 
 function grade(q, ok, answer) {
-  save.seen[q.id] = [ok ? 1 : 0, Date.now()];
-  store();
-  if (!ok && round.at < round.total) {
-    round.misses.push(q);
-    round.queue.push(q); // it comes back at the end
-  }
-
   // Correct the sentence on the sign itself.
   let sign;
   if (q.type === "tap") sign = markup(q.before, q.wrong, q.fix, q.after);
@@ -178,7 +238,6 @@ function grade(q, ok, answer) {
       sign = markup(glue, ok || answer.text === "(no word)" ? "" : answer.text, right === "(no word)" ? "" : right, b);
     } else sign = `<p>${esc(q.prompt)}</p>` + markup("", ok ? "" : answer.text, right, "");
   }
-  app.querySelector("[data-sign]").innerHTML = sign;
 
   const good = q.type === "choose" ? q.options.find((o) => o.right) : { why: q.why };
   let body = "";
@@ -191,12 +250,31 @@ function grade(q, ok, answer) {
   body += `<p>${q.type === "choose" ? `<b>${esc(good.text)}:</b> ` : ""}${esc(good.why)}</p>`;
   const others = q.type === "choose" ? q.options.filter((o) => !o.right && o !== answer) : [];
   if (others.length) body += `<ul class="others">${others.map((o) => `<li><b>${esc(o.text)}:</b> ${esc(o.why)}</li>`).join("")}</ul>`;
+  finish(q, ok, sign, body, false);
+}
 
+// Saves the result and shows the verdict. "appeal" offers a way out when a different sentence was also fine.
+function finish(q, ok, sign, body, appeal) {
+  const first = round.at < round.total;
+  save.seen[q.id] = [ok ? 1 : 0, Date.now()];
+  store();
+  if (!ok && first) {
+    round.misses.push(q);
+    round.queue.push(q); // it comes back at the end
+  }
+  app.querySelector("[data-sign]").innerHTML = sign;
   app.querySelector("[data-task]").remove();
   app.querySelector("[data-controls]").innerHTML = `
     <section class="verdict ${ok ? "" : "no"}" tabindex="-1"><h2>${ok ? "Right" : "Wrong way"}</h2>${body}
-      <details class="rule"><summary>The rule: ${esc(q.topic.title)}</summary><p>${esc(q.topic.rule)}</p></details></section>
+      <details class="rule"><summary>The rule: ${esc(q.topic.title)}</summary><p>${esc(q.topic.rule)}</p></details>
+      ${appeal ? '<button class="link" data-appeal>Mine is correct too</button>' : ""}</section>
     <div class="dock"><div>${canSpeak ? '<button class="btn hear" data-hear>Hear it</button>' : ""}<button class="btn go" data-next>Next</button></div></div>`;
+  on("[data-appeal]", (el) => {
+    save.seen[q.id] = [1, Date.now()];
+    store();
+    if (first) { round.misses.pop(); round.queue.pop(); }
+    el.outerHTML = "<p>OK, counted as right.</p>";
+  });
   on("[data-hear]", () => speak(solved(q)));
   on("[data-next]", () => { if (canSpeak) speechSynthesis.cancel(); round.at++; ask(); });
   const box = app.querySelector(".verdict");
@@ -221,7 +299,7 @@ function results() {
 
 /* ---------- keyboard: 1 to 4 picks an answer ---------- */
 addEventListener("keydown", (e) => {
-  if (e.target.matches("input") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.matches("input, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
   if (/^[1-4]$/.test(e.key)) app.querySelector(`[data-opt="${e.key - 1}"]`)?.click();
   if (e.key === "Enter" && !e.target.closest("button, summary")) { const n = app.querySelector(".dock [data-next]"); if (n) { e.preventDefault(); n.click(); } }
 });

@@ -25,6 +25,9 @@
         if (p.length !== 4) bad("a topic needs 4 parts");
         topic = { id: p[0], group: p[1], title: p[2], rule: p[3], questions: [] };
         topics.push(topic);
+      } else if (mark === "@") {
+        topic = topics.find((t) => t.id === body); // add to a topic defined earlier
+        if (!topic) bad("no such topic");
       } else if (mark === "?") {
         add({ type: "choose", prompt: body, options: [] });
       } else if (mark === "+") {
@@ -54,7 +57,7 @@
   }
 
   const tidy = (s) => {
-    s = s.replace(/\s+/g, " ").replace(/ ([.,!?])/g, "$1").trim();
+    s = s.replace(/\s+/g, " ").replace(/ ([.,!?])/g, "$1").replace(/ '(ll|ve|re|s|m|d)\b/g, "'$1").trim();
     return s.replace(/^(["']?)([a-z])/, (_, a, b) => a + b.toUpperCase());
   };
   // The finished, correct sentence for a question.
@@ -74,5 +77,92 @@
   }
   const clean = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[.!?]+$/, "").replace(/\s+/g, " ").trim();
 
-  root.Grammar = { parseBank, solved, fill, clean };
+
+  /* ---------- whole-sentence drills ---------- */
+  const words = (s) => s.replace(/[.!?]+$/, "").split(/\s+/).filter(Boolean);
+  const bare = (w) => w.toLowerCase().replace(/[’‘]/g, "'").replace(/[,.!?]/g, "");
+
+  // Treats "I am" and "I'm" as the same, and ignores capitals and commas.
+  function loose(s) {
+    return clean(s).replace(/[,.!?]/g, "")
+      .replace(/\bcan't\b|\bcannot\b/g, "can not").replace(/\bwon't\b/g, "will not").replace(/n't\b/g, " not")
+      .replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/\bi'm\b/g, "i am")
+      .replace(/\b(it|he|she|that|there|what|where|who|how)'s\b/g, "$1 is").replace(/\blet's\b/g, "let us")
+      .replace(/\s+/g, " ").trim();
+  }
+  const strict = (s) => s.replace(/[’‘]/g, "'").replace(/[.!?]+$/, "").replace(/\s+/g, " ").trim();
+
+  // Turns a question into a sentence to produce, or returns null if it isn't one.
+  // { target, context, wrongs: [{ text, option }] }
+  function drill(q) {
+    if (q.type === "type") return null;
+    if (q.type === "tap") {
+      if (/"/.test(q.before + q.after)) return null;
+      return { target: solved(q), context: "", wrongs: [{ text: tidy(q.before + q.wrong + q.after), option: { why: q.why } }] };
+    }
+    const right = q.options.find((o) => o.right).text, wrongs = q.options.filter((o) => !o.right);
+    if (!q.prompt.includes("___")) {
+      if (!/[.?!]$/.test(right) || /"/.test(right) || right.split(" ").length < 3) return null;
+      return { target: right, context: /^Which/.test(q.prompt) ? "" : q.prompt, wrongs: wrongs.map((o) => ({ text: o.text, option: o })) };
+    }
+    if (/"/.test(q.prompt)) return null;
+    // Only the sentence with the blank gets built. The rest is shown as context.
+    const hint = (q.prompt.match(/ \([^)]*\)$/) || [""])[0];
+    const bits = q.prompt.slice(0, q.prompt.length - hint.length).split(/(?<=[.!?]) +/);
+    const at = bits.findIndex((b) => b.includes("___"));
+    const make = (text) => fill({ prompt: bits[at] }, text);
+    const target = make(right);
+    if (words(target).length < 3) return null;
+    const context = [...bits.map((b, i) => (i === at ? "…" : b)), hint.trim()].filter(Boolean).join(" ");
+    return { target, context: context === "…" ? "" : context, wrongs: wrongs.map((o) => ({ text: make(o.text), option: o })) };
+  }
+
+  // Extra words that would tempt someone, taken from the wrong answers.
+  function decoys(d) {
+    const used = new Set(words(d.target).map(bare)), out = [];
+    for (const w of d.wrongs) for (const x of words(w.text)) {
+      if (!used.has(bare(x)) && out.length < 5) { used.add(bare(x)); out.push(x); }
+    }
+    // Then the usual mix-ups for words that are already in the sentence.
+    const mixups = { is: "are", are: "is", was: "were", were: "was", has: "have", have: "has", a: "an", an: "a", "don't": "doesn't", "doesn't": "don't", i: "me", he: "him", they: "them", we: "us", my: "me", she: "her" };
+    for (const x of words(d.target).map((w) => mixups[bare(w)])) if (x && out.length < 3 && !used.has(x)) { used.add(x); out.push(x); }
+    for (const x of ["did", "be", "been"]) if (out.length < 2 && !used.has(x)) out.push(x);
+    return out;
+  }
+
+  // A clearly broken version to retype. Skips ones that are only stiff, old, or a different meaning.
+  function broken(d) {
+    const w = d.wrongs.find((x) => !x.option.vibe || "cbp".includes(x.option.vibe)) || d.wrongs.find((x) => x.option.vibe === "t");
+    return w && strict(w.text) !== strict(d.target) ? w : null;
+  }
+  function matches(d, text) {
+    // When a wrong answer differs only by capitals, commas, or a contraction, those have to be exact.
+    if (d.wrongs.some((w) => loose(w.text) === loose(d.target))) return strict(text) === strict(d.target);
+    return loose(text) === loose(d.target);
+  }
+
+  // Finds the most relevant reason for a wrong sentence.
+  function reason(d, text) {
+    const same = d.wrongs.find((w) => strict(w.text) === strict(text)) || d.wrongs.find((w) => loose(w.text) === loose(text) && loose(text) !== loose(d.target));
+    if (same) return { exact: true, option: same.option };
+    const good = new Set(words(d.target).map(bare)), mine = words(text).map(bare).filter((x) => !good.has(x));
+    const near = d.wrongs.find((w) => words(w.text).some((x) => mine.includes(bare(x))));
+    return near ? { exact: false, option: near.option } : null;
+  }
+
+  // Word by word comparison: [["same" | "extra" | "missing", word], ...]
+  function diff(mine, right) {
+    const a = words(mine), b = words(right), t = a.map(() => []);
+    const len = (i, j) => (i >= a.length || j >= b.length ? 0 : (t[i][j] ??= bare(a[i]) === bare(b[j]) ? 1 + len(i + 1, j + 1) : Math.max(len(i + 1, j), len(i, j + 1))));
+    const out = [];
+    let i = 0, j = 0;
+    while (i < a.length || j < b.length) {
+      if (i < a.length && j < b.length && bare(a[i]) === bare(b[j])) { out.push(["same", b[j]]); i++; j++; }
+      else if (i < a.length && (j >= b.length || len(i + 1, j) >= len(i, j + 1))) out.push(["extra", a[i++]]);
+      else out.push(["missing", b[j++]]);
+    }
+    return out;
+  }
+
+  root.Grammar = { parseBank, solved, fill, clean, words, drill, decoys, broken, matches, reason, diff };
 })(globalThis);

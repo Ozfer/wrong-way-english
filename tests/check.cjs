@@ -4,13 +4,13 @@ const root = path.join(__dirname, "..");
 globalThis.window = globalThis;
 for (const f of fs.readdirSync(path.join(root, "bank")).sort()) require(path.join(root, "bank", f));
 require(path.join(root, "parse.js"));
-const { parseBank, solved, fill } = globalThis.Grammar;
+const { parseBank, solved, fill, drill, decoys, broken, matches, words } = globalThis.Grammar;
 const topics = parseBank(globalThis.BANK), errors = [], ids = new Set();
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const f of fs.readdirSync(path.join(root, "bank"))) if (!html.includes("bank/" + f)) errors.push("index.html doesn't load " + f);
 
 const counts = { choose: 0, tap: 0, type: 0 };
-let reasons = 0;
+let reasons = 0, sentences = 0, retype = 0;
 for (const t of topics) for (const q of t.questions) {
   const bad = (m) => errors.push(`${t.id}: ${m}: ${q.prompt || q.before + q.wrong + q.after}`);
   counts[q.type]++;
@@ -22,8 +22,20 @@ for (const t of topics) for (const q of t.questions) {
     for (const o of q.options) { if (o.why.length < 10) bad("reason too short"); if (!o.right) { reasons++; if (!".cmprtb".includes(o.vibe) || o.vibe.length !== 1) bad("unknown vibe"); } }
   }
   if (q.type !== "tap" && (q.prompt.match(/___/g) || []).length > 1) bad("too many blanks");
+  const d = drill(q);
+  if (d) {
+    sentences++;
+    if (!matches(d, d.target)) bad("the right sentence isn't accepted");
+    for (const w of d.wrongs) if (broken(d) === w && matches(d, w.text)) bad("the broken sentence is accepted: " + w.text);
+    for (const w of d.wrongs) if (w.text.replace(/[.!?]+$/, "") !== d.target.replace(/[.!?]+$/, "") && matches(d, w.text)) bad("a wrong sentence is accepted: " + w.text);
+    if (decoys(d).length < 2) bad("needs at least 2 extra words");
+    if (!/[.!?]$/.test(d.target)) bad("sentence has no ending");
+    if (broken(d)) retype++;
+    if (process.argv.includes("--drills")) console.log([d.context, d.target, "+ " + decoys(d).join(", "), "x " + (broken(d)?.text || "-")].join("\t"));
+  }
   if (/___|\[|\]|\(no word\)|\(delete\)| {2}/.test(solved(q))) bad("unfinished sentence");
 }
+for (const t of topics) if (t.id !== "spelling" && t.questions.filter(drill).length < 4) errors.push(`${t.id}: fewer than 4 whole-sentence drills`);
 if (new Set(topics.map((t) => t.id)).size !== topics.length) errors.push("duplicate topic id");
 
 // The 145-subject checklist, by number. Each subject must point to a topic that teaches it.
@@ -37,6 +49,7 @@ for (const entry of map.split(";")) {
 for (let i = 1; i <= 145; i++) if (!covered.has(i)) errors.push("checklist subject not covered: " + i);
 
 if (process.argv.includes("--list")) for (const t of topics) for (const q of t.questions) console.log(`${t.id}\t${solved(q)}`);
+console.log(`${sentences} questions use whole sentences, ${retype} can be retyped from a broken version`);
 console.log(`${topics.length} topics, ${ids.size} questions`, counts, `${reasons} explained wrong answers`);
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log("All checks passed");
