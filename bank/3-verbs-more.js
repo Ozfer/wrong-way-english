@@ -1,10 +1,10 @@
 (window.BANK = window.BANK || []).push(String.raw`
 # future | Future, modals, and more verbs | Talking about the future | Use "going to" for plans, "will" for quick decisions and promises, and am, is, or are + -ing for things already arranged. After when, if, and until, use the present.
 ? The phone's ringing. I ___ it!
-+ 'll get | You're deciding right now, so use "will."
-- get | c | A decision about the next moment needs "will."
++ 'll get | You're deciding right now, so use "will": "I'll get it!"
+- gets | c | "I" takes the basic verb "get," not "gets."
 - shall fetch | m | Grab your cloak. Everyone else says "I'll get it."
-- am getting to | t | That isn't how English forms the future.
+- will getting | t | After "will," use the basic verb: "will get."
 ? I'll call you when I ___ home.
 + get | After "when," use the present, even about the future.
 - will get | t | "Will" goes in the main part only. After "when," it's the present.
@@ -24,9 +24,9 @@
 + rains | After "if," use the present for the future.
 - will rain | t | "Will" doesn't go in the "if" part.
 - rain | c | "It" needs the -s.
-? ___ we order pizza?
-+ Should | Americans use "should we" or "do you want to" for suggestions.
-- Shall | m | It's correct, and still common in Britain, but it sounds old-fashioned in the US.
+? ___ we order pizza? (a casual suggestion to a friend)
++ Should | For a casual suggestion in American English, "Should we" or "Do you want to" is natural.
+- Shall | m | "Shall we" is correct, but it sounds formal or old-fashioned in casual US speech.
 - Will | . | "Will we" asks for a prediction, not a suggestion.
 
 # modals | Future, modals, and more verbs | Can, should, must, have to | After can, could, should, would, will, may, might, and must, use the basic verb. Leave out "to" and the -s.
@@ -40,13 +40,13 @@
 - to see | t | "Should" doesn't take "to." ("Ought to" does.)
 - saw | . | After a modal, the verb is always basic.
 ? I ___ go. It's getting late.
-+ have to | Everyday American speech uses "have to," "gotta," or "should."
++ have to | "Have to" shows obligation: "I have to go."
 - must to | t | "Must" never takes "to."
 - must needs | m | A real phrase, about 500 years ago.
 - have | c | You need "to": "have to go."
-? You ___ pay. It's free!
+? You ___ pay. It's free, but you can if you want.
 + don't have to | It means there's no need to, but you could.
-- must not | t | That means it's forbidden. Paying isn't illegal, just unnecessary.
+- must not | . | That means it's forbidden. Here paying isn't forbidden, just unnecessary.
 - haven't to | m | Modern American English uses "don't have to."
 ? He ___ swim when he was four.
 + could | The past of "can" for ability is "could."
@@ -54,10 +54,10 @@
 - could to | t | Modals don't take "to."
 - canned | b | That's what happens to tuna.
 ! He must [works] harder. | work | After "must," use the basic verb with no -s.
-? ___ I use your bathroom?
+? ___ I use your bathroom? (casual, to a friend)
 + Can | "Can I" is friendly and normal. "Could I" is a little more polite.
 - Do | . | Asking permission takes "can," "could," or "may."
-- Might | m | "Might I use" sounds like you're wearing a monocle.
+- Might | m | "Might I use" is correct but very formal. For a casual request to a friend, "Can I" is natural.
 ? The lights are on. They ___ be home.
 + must | "Must" shows a logical guess that you're pretty sure about.
 - must to | t | "Must" never takes "to."
@@ -114,7 +114,7 @@
 ? I won't go ___ you come with me.
 + unless | "Unless" means "if not."
 - if | . | That says you'd refuse to go because they're coming.
-- unless you don't | t | "Unless" is already negative, so you can't add "don't."
+- without | t | "Without" takes a noun: "without you." Before a full clause, use "unless."
 - lest | m | Nobody has said "lest" at a barbecue in a very long time.
 
 # wish | Future, modals, and more verbs | Wish, hope, and would rather | After wish, step back one tense: "I wish I knew." Use hope for things that are really possible.
@@ -141,7 +141,7 @@
 - being | c | "Being" can't be the main verb.
 - to be | t | After "that," you can't use "to be." You could say "It's important for him to be on time."
 
-# passive | Future, modals, and more verbs | The passive | Use a form of be + past participle when what happened matters more than who did it.
+# passive | Future, modals, and more verbs | The passive | Use a form of be + past participle when what happened matters more than who did it. "Get" + participle is common for unexpected events: "The meeting got canceled."
 ? My car ___ last night.
 + was stolen | The car didn't do anything. It received the action: "was" plus "stolen."
 - stole | c | That means the car is a thief.
@@ -160,7 +160,7 @@
 ? The meeting ___ canceled.
 + got | "Got canceled" is everyday American for "was canceled."
 - did | . | "Did" can't make a passive.
-- has | c | You need "has been canceled."
+- has | c | "Has" needs a participle: "has been canceled." On its own, it doesn't fit.
 ! The house was [build] in 1920. | built | After "was," use the participle: build → built.
 ? What ___?
 + happened | "Happen" is never passive.
@@ -214,9 +214,9 @@
 - to cry | t | "Make" doesn't take "to" here.
 - crying | t | Use the basic verb: "made me cry."
 - cried | . | Only "made" shows the past.
-? I ___ yesterday.
+? I ___ yesterday. (someone else did it)
 + got my hair cut | Someone else did it for you: get + thing + participle.
-- cut my hair | . | That means you did it yourself with the scissors.
+- cut my hair | . | Without the hint, that could mean you did it yourself. Here someone else did it, so use "got my hair cut."
 - got cut my hair | t | The thing comes before the participle.
 ? I got him ___ me a discount.
 + to give | "Get" is the one that needs "to."
@@ -255,7 +255,7 @@
 - to not being | t | Use a basic verb after "to."
 ! Do you know where [does] he lives? | (delete) | "Do you know" already asks the question, so the second part takes normal order with no "does."
 
-# tags | Future, modals, and more verbs | Short answers and tag questions | Repeat the helper verb: "Yes, I do." In a tag, flip it: "You're coming, aren't you?"
+# tags | Future, modals, and more verbs | Short answers and tag questions | Repeat the helper verb in a short answer. In a tag, flip the helper and match the subject.
 ? "Do you like it?" "Yes, I ___."
 + do | Repeat the helper from the question.
 - like | t | "Yes, I like" is missing its object. Say "Yes, I do."

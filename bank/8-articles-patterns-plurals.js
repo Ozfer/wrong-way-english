@@ -50,12 +50,12 @@
 * a | It's one cabin, mentioned for the first time.
 ~ I'm looking for [] job. I need [] money, because [] rent on my apartment went up.
 * a | Any job, not one you both know about.
-* - | Money can't be counted, and this is money in general.
+* -/the | No article for money in general, or "the money" for the specific money you need for rent.
 * the | "On my apartment" tells us exactly which rent.
 ~ She plays [] soccer twice [] week. Her team won [] last game.
 * - | Sports take no article.
 * a | Rates use "a": twice a week, once a day.
-* the/- | "The last game" means the final one. "Last game" can also mean the most recent one.
+* the | "The last game" means the most recent game here. A singular countable noun like "game" needs an article.
 ~ This soup needs [] salt. Can you pass me [] salt?
 * - | You can't count salt, and this is just some amount of it.
 * the | It's the salt on this table, and we both see it.
@@ -73,9 +73,9 @@
 + The coffee | "You made this morning" tells us which coffee.
 - Coffee | c | It's one specific pot, so it needs "the."
 - A coffee | . | We know exactly which one, so it isn't "a."
-? She's ___ right now, learning math. (She's a student.)
+? She's ___ right now, learning math. (She's a student there, not a visitor.)
 + at school | With no article, it means she's there as a student.
-- at the school | . | That's about the building, like a parent visiting.
+- at the school | . | "At the school" points to the building; it doesn't say she's enrolled there.
 - at a school | . | That's any school building.
 ? The plumber is ___ fixing a pipe. (He isn't a student.)
 + at the school | He's at the building for work, not enrolled there, so "at the school" takes "the."
@@ -109,7 +109,9 @@
 
 # always-plural | Nouns and articles | Always plural, and irregular plurals | Things with two matching parts are plural: pants, scissors, glasses. To count them, say "a pair of." Some nouns change in their own way: mouse → mice, knife → knives.
 ! These scissors [is] too dull. | are | "Scissors" is always plural.
-! I need [a] new pants for work. | some | "Pants" is plural, so use "some" or "a pair of."
+! I need [a] new pants for work. | some | "Pants" is plural, so use "some," "a pair of," or no determiner: "I need new pants."
+& I need a pair of new pants for work.
+& I need new pants for work.
 ! She bought two [pair] of jeans. | pairs | You're counting pairs, so "pair" takes -s.
 ! My glasses [is] on the desk. | are | The glasses you wear are always plural.
 ! I like your [short]. Where did you get them? | shorts | The clothing is always "shorts."
@@ -140,22 +142,22 @@
 ? There's ___ all over my black coat. (a cat did this)
 + hair | Hair as a mass can't be counted.
 - a hair | . | That's one single strand, which can't be "all over."
-- hairs | t | For a whole mess of it, use "hair."
-? She has a lot of ___ in sales. (years of work)
+- hairs | t | "Hairs" means individual strands: "There are cat hairs on my coat." With "There's" and a mass of it, use "hair."
+? She has a lot of ___ in sales. (knowledge from years of work, not a list of events)
 + experience | Knowledge from work can't be counted.
 - experiences | t | "Experiences" are separate events that happened to you.
 - an experience | . | That's one event.
-? We had some great ___ on our trip.
+? We had some great ___ on our trip. (separate events, not work knowledge)
 + experiences | Separate events can be counted.
 - experience | . | That's knowledge from work, not events on a trip.
 - of experiences | t | There's no "of" here.
-? We had ___ for dinner.
+? We had ___ for dinner. (chicken meat, not a whole bird)
 + chicken | As food, it can't be counted.
-- a chicken | . | That means a whole bird, or a guest with feathers.
+- a chicken | . | "A chicken" means a whole bird or a live one. The hint says meat, so use "chicken."
 - the chickens | . | That means certain birds we know.
-? I need ___ to write on.
+? I need ___ to write on. (paper as a material, not a sheet or a document)
 + some paper | As a material, it can't be counted.
-- a paper | t | "A paper" is a newspaper or a school essay. Say "a piece of paper."
+- a paper | t | "A paper" usually means a newspaper, essay, or document. For material, say "some paper" or "a piece of paper."
 - papers | t | "Papers" means documents.
 ? There isn't enough ___ for the couch.
 + room | "Room" can mean space, and then it can't be counted.
@@ -306,7 +308,7 @@
 - What he bought? | c | The helper "did" is missing.
 > Ask about the person: Maria called you. (Start with "who.")
 + Who called you? | "Who" replaces the subject, so there's no "did."
-- Who did call you? | . | Add "did" only for strong emphasis.
+- Who calls you? | . | "Calls" is present tense. The statement is past, so use "called."
 - Who did called you? | b | "Did" never goes with a past form.
 
 # change-time | Building sentences | Change it: past, now, and future | The verb has to show the time, even when a time word is already there. Past: went. Right now: am going. Every day: go. Future: am going to go, or will go.

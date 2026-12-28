@@ -5,14 +5,16 @@
 ! I've been here for five [daies]. | days | Vowel plus y just adds -s: day → days.
 ! She has two [watchs]. | watches | After ch, sh, s, x, or z, add -es.
 ! I need a pound of [potatos]. | potatoes | Potato and tomato add -es. Most newer -o words just add -s: photos, videos.
-! We caught six [fishes] for dinner. | fish | Fish, sheep, and deer usually stay the same in the plural.
+! We caught six [fishes] for dinner. | fish | Fish, sheep, and deer usually stay the same in the plural. "Fishes" is for different species.
 ! Three [womans] work in my office. | women | One woman, two women.
 ! The dentist pulled two of my [tooths]. | teeth | One tooth, two teeth.
 
 @ uncountable
 ! The gym just got new [equipments]. | equipment | "Equipment" is uncountable and never takes -s.
 ! Put your [luggages] in the trunk. | luggage | "Luggage" is uncountable. Count bags or suitcases instead.
-! I found two [breads] on the counter. | loaves of bread | Bread is uncountable, so count loaves or slices.
+! I found two [breads] on the counter. | loaves of bread | Bread is uncountable, so count loaves, slices, or pieces.
+& I found two slices of bread on the counter.
+& I found two pieces of bread on the counter.
 ! We had a lot of [funs] at the lake. | fun | "Fun" is uncountable.
 
 @ a-an
@@ -36,7 +38,7 @@
 ! I need a good [night] sleep. | night's | Time expressions can take 's: a night's sleep, a week's pay.
 
 @ quantifiers
-! [Most of] people like music. | Most | People in general is "most people." Use "most of" only before the, my, or these.
+! [Most of] people like music. | Most | People in general is "most people." "Most of" needs a word like "the," "my," or "these" before the noun: "most of the people."
 ! I have a [little] questions for you. | few | Questions are countable: a few questions, a little time.
 ? The class was boring, so ___ people came back.
 + few | Without "a," it's negative: almost nobody.
@@ -47,6 +49,7 @@
 
 @ pronoun-case
 ! My sister is older than [my]. | me | After "than," everyday English uses "me." "Than I am" also works.
+& My sister is older than I am.
 ! Somebody left [its] phone on the table. | their | For a person whose gender you don't know, use "their."
 ! If anyone calls, tell [it] I'm out. | them | "They" and "them" work for one unknown person.
 
@@ -64,11 +67,16 @@
 ! The kids made lunch by [theirselves]. | themselves | The standard word is "themselves."
 
 @ relative-more
-! That's the reason [which] I called. | why | "The reason why" or just "the reason I called."
-! I remember the day [which] we met. | when | Use "when" after a time.
+! That's the reason [which] I called. | why | "The reason why" or "the reason that" — or just "the reason I called."
+& That's the reason I called.
+& That's the reason that I called.
+! I remember the day [which] we met. | when | Use "when" or "that" after a time, or leave the connector out: "the day we met."
+& I remember the day that we met.
+& I remember the day we met.
 ! He helped me move, [what] was really nice. | which | To comment on the whole idea before it, use a comma and "which."
 ! This is the house in [that] I grew up. | which | After a preposition, use "which," never "that."
-! Everything [what] he said was true. | that | After everything, something, and all, use "that."
+! Everything [what] he said was true. | that | After everything, something, and all, use "that" — or leave it out.
+& Everything he said was true.
 
 @ this-that
 ! I've read [that] books already. | those | "Books" is plural, so it's "those."
@@ -97,7 +105,7 @@
 ! There [is] too many people here. | are | "People" is plural, so it's "there are."
 
 @ questions
-! How often [you go] to the gym? | do you go | Every question word still needs the helper: do, does, or did.
+! How often [you go] to the gym? | do you go | When a question word asks about the action, use do, does, or did before the subject.
 ! How come [did you leave] early? | you left | "How come" is the exception. It takes normal word order.
 ! Why [you don't] like it? | don't you | In a negative question, the helper and "not" go before the subject.
 ! [Whom] is calling? | Who | "Who" is the subject here. "Whom" can never be the subject.
@@ -157,12 +165,14 @@
 ! We didn't [had] to wait long. | have | After "didn't," use the basic verb.
 ! You ought [see] a doctor. | to see | "Ought" is the one that takes "to."
 ! He [cans] play the piano. | can | Modal verbs never take -s.
-! You [don't must] park here. | can't | "Must" and "can" don't use "don't." For a rule, Americans say "you can't."
+! You [don't must] park here. | can't | "Must" doesn't take "don't." For a rule, say "can't" or "must not."
+& You mustn't park here.
+& You must not park here.
 
 @ conditionals
 ! If I [was knowing] the answer, I'd tell you. | knew | "Know" doesn't take -ing. An imaginary "if" takes the past: if I knew.
 ! If you [will need] anything, call me. | need | After "if," use the present for the future.
-! If I had studied harder, I would [has] a better job now. | have | Past cause, present result: "had studied," then "would have" plus a noun.
+! If I had studied harder, I would [has] a better job now. | have | Past cause, present result: "had studied," then "would" + "have" (meaning possession) + noun.
 ! What if it [will rain] tomorrow? | rains | "What if" follows the same rule as "if," so use the present.
 
 @ wish
@@ -175,6 +185,7 @@
 
 @ passive-more
 ! These shirts need [wash]. | to be washed | "Need to be washed" or "need washing."
+& These shirts need washing.
 ! The road is [been] repaired this week. | being | In progress and passive: is being + participle.
 ! It should have [be] done by now. | been | After "have," use "been."
 
@@ -182,6 +193,7 @@
 ! [Smoke] is bad for you, so try to quit. | Smoking | When an action is the subject, use -ing.
 ! I decided [staying] home. | to stay | "Decide" takes "to."
 ! She told me to [don't] worry. | not | The negative of "to worry" is "not to worry" or, casually, "to not worry."
+& She told me to not worry.
 ! I don't know how [fix] it. | to fix | Question word + to + verb: how to fix it, what to do.
 ! Let's go [to shopping] tomorrow. | shopping | Activities take "go" plus -ing: go shopping, go swimming.
 ! You need to avoid [to eat] late at night. | eating | "Avoid" takes -ing.
@@ -190,7 +202,8 @@
 ! He seems [knowing] everybody. | to know | "Seem" takes "to" plus a verb.
 
 @ reported
-! He [said] me that he was busy. | told | "Tell" takes a person directly. "Say" doesn't.
+! He [said] me that he was busy. | told | "Tell" takes a person directly: "He told me." "Say" needs "to": "He said to me that..."
+& He said to me that he was busy.
 ! She asked me [that I open] the window. | to open | Report a request with ask + person + to + verb.
 ! He said he [will] call me, but he never did. | would | In reported speech, "will" becomes "would."
 ! I asked her where [did she work]. | she worked | Inside another sentence, use normal word order with no "did."
@@ -202,8 +215,11 @@
 
 @ word-order
 ! She bought [for me] a coffee. | me | "Bought me a coffee" or "bought a coffee for me."
+& She bought a coffee for me.
 ! I [go always] to bed at ten. | always go | "Always" goes before the main verb.
-! We [tomorrow are leaving] for Ohio. | are leaving tomorrow | Time goes at the end or the very beginning, not after the subject.
+! We [tomorrow are leaving] for Ohio. | are leaving tomorrow | Time usually goes at the end or at the very beginning, not between the subject and verb.
+& Tomorrow we are leaving for Ohio.
+& We are leaving for Ohio tomorrow.
 
 @ adjectives
 ! It's a [wooden beautiful] table. | beautiful wooden | Opinion comes first and material goes last.
@@ -215,11 +231,11 @@
 ! My house is [more far] than yours. | farther | Far → farther → farthest.
 ! It's one of the best [movie] I've ever seen. | movies | "One of the best" picks from a group, so the noun is plural.
 ! This phone is the same [than] mine. | as | It's always "the same as."
-! He drives [carefuller] than I do. | more carefully | Adverbs ending in -ly use "more."
+! He drives [carefuller] than I do. | more carefully | Adverbs formed from adjectives with -ly usually use "more": more carefully.
 
 @ adverbs
 ! She sings [beautiful]. | beautifully | It describes how she sings, so use the adverb.
-! I haven't seen him [late]. | lately | "Lately" means recently. "Late" means not on time.
+! I haven't seen him [late]; I hope he's okay. | lately | "Lately" means recently. "Late" means not on time.
 ! They live [happy] in a small town. | happily | It describes how they live, so use the adverb.
 
 @ too-enough
@@ -245,7 +261,8 @@
 @ prep-verbs
 ! This jacket belongs [with] my sister. | to | Something belongs to its owner.
 ! I agree [to] you. | with | You agree with a person.
-! Who paid [the] dinner last night? | for | You pay a person or a bill, but you pay for the thing you got.
+! Who paid [the] dinner last night? | for | You pay a person or a bill, but you pay for the thing you got: "pay for dinner" or "pay for the dinner."
+& Who paid for the dinner last night?
 
 @ verb-prep-more
 ! She asked [a] refund. | for a | You ask for the thing you want.
@@ -267,8 +284,9 @@
 ! Vegetables are good [to] you. | for | Something healthy is "good for you."
 ! There's no easy solution [of] this problem. | to | It's "a solution to" and "an answer to."
 ! The storm caused a lot of damage [of] the roof. | to | It's "damage to."
-! She has a good relationship [to] her boss. | with | It's "a relationship with" someone.
-! I'm sorry [of] the noise last night. | about | It's "sorry about" a thing, or "sorry for" doing it.
+! She has a good relationship [at] her boss. | with | It's "a relationship with" someone.
+! I'm sorry [of] the noise last night. | about | It's "sorry about" a thing, or "sorry for" something you did. With "the noise," "sorry about" is the usual phrase.
+& I'm sorry for the noise last night.
 
 @ connectors
 ! He speaks both English [or] Spanish. | and | "Both" goes with "and."
@@ -329,6 +347,7 @@
 
 @ conditions-more
 ! You can go provided [of] you finish your work. | that | "Provided that" or just "provided" means "only if."
+& You can go provided you finish your work.
 
 @ past-of-have-perfect
 ! I've [yet] eaten, thanks. | already | In a positive sentence, use "already." "Yet" goes in questions and negatives.
@@ -339,6 +358,8 @@
 
 @ all-both
 ! All of [student] passed the test. | the students | "All of" needs "the" or "my" plus a plural noun. "All students" also works.
+& All of my students passed the test.
+& All students passed the test.
 ! Neither of them [speak] French. | speaks | In careful English, "neither of them" is singular.
 
 # numbers | Nouns and articles | Numbers, dates, and amounts | Hundred, thousand, and million take no -s after a number: two hundred. Without a number, they do: hundreds of people. Dates and floors use first, second, third.
@@ -347,7 +368,7 @@
 ! It's my [three] time here. | third | For order, use first, second, third.
 ! She's in the [five] grade. | fifth | Position in an order takes an ordinal number.
 ! He ran [one and half] miles. | one and a half | It's always "one and a half."
-! Two miles [are] too far to walk in this heat. | is | A distance counts as one amount, so it's singular.
+! Two miles [be] too far to walk in this heat. | is | A distance counts as one amount, so it's singular.
 ! I bought a dozen [of] eggs. | (delete) | "Dozen" goes straight before the noun: a dozen eggs.
 ? How do you say 3:15?
 + It's a quarter after three. | Americans say "a quarter after," "a quarter past," or just "three fifteen."
@@ -358,6 +379,7 @@
 ! I do [likes] your idea, really. | like | "Do" for emphasis takes the basic verb.
 ! He did [called] me, I promise. | call | After "did," the verb is always basic.
 ! It was Ana [which] called you. | who | To highlight a person, use "It was...who" or "that."
+& It was Ana that called you.
 ! What I need [are] a nap. | is | The highlight is one thing, so it's "what I need is."
 ! Never [I have] seen anything like it. | have I | After a negative opener, flip the subject and helper. It's dramatic, so save it for writing and speeches.
 ! Not only [she sings], but she also dances. | does she sing | A sentence opening with "not only" flips too, and it needs "does."

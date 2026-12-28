@@ -44,9 +44,9 @@
 + is | "News" ends in -s but it's singular.
 - are | . | That -s is a trick. "News" always takes a singular verb.
 - be | p | "The news be good" is a line for a ship's captain. Use "is."
-? There's ___ in my soup!
+? There's ___ in my soup! (just one strand)
 + a hair | One single strand is countable: a hair.
-- hair | . | "Hair" alone means a mass of it, like a wig. One strand is "a hair."
+- hair | . | Without "a," "hair" means a mass of it. The hint says one strand, so use "a hair."
 - a hairs | b | "A" means one, so the noun can't be plural.
 = I need two ___ (piece) of paper. | pieces | "Paper" as a material is uncountable, so you count the pieces.
 
@@ -90,7 +90,7 @@
 + the | Superlatives like best, biggest, and first take "the."
 - a | . | Only one can be the best, so it's specific: "the best."
 - (no word) | c | A superlative before a noun needs "the."
-? I left my keys in ___ kitchen.
+? I left my keys in ___ kitchen. (our kitchen at home)
 + the | At home there's one kitchen, and the listener knows which one.
 - (no word) | c | Rooms need an article: in the kitchen, in the bathroom.
 - a | t | "A kitchen" sounds like some random kitchen somewhere.
@@ -98,7 +98,7 @@
 + the | Country names with a plural or a word like "states" or "kingdom" take "the."
 - (no word) | c | Most countries take no article, but this one always does.
 - an | . | It's one specific country, so it's "the."
-? She plays ___ guitar in a band.
+? She plays ___ guitar in a band. (the instrument in general)
 + the | Musical instruments usually take "the" after "play." Plain "plays guitar" is also common, but it isn't one of your choices.
 - a | . | "A guitar" points at one random instrument. For the skill, say "plays the guitar."
 - one | r | "One" is for counting. It sounds like you're checking how many she can hold.
@@ -116,7 +116,7 @@
 + work | "Go to work" is a set phrase with no article.
 - the work | t | "Go to work," "go to bed," and "go to school" all skip "the."
 - a work | t | "Work" is uncountable here, and the set phrase takes no article.
-? We had ___ at noon.
+? We had ___ at noon. (the everyday meal, not a special event)
 + lunch | Meals usually take no article: have breakfast, have lunch, have dinner.
 - the lunch | t | Skip "the" unless you mean one specific meal, like "the lunch you made."
 - a lunch | t | Everyday meals don't take "a." You could say "a big lunch," but not plain "a lunch" here.
@@ -225,7 +225,7 @@
 + They're | They are parking. Two words squeezed into one.
 - Their | . | "Their" shows ownership: their car.
 - There | . | "There" is a place, or it starts "there is."
-? David called ___ mom.
+? David called ___ mom. (David's own mother)
 + his | English matches the owner. David is "he," so it's "his mom."
 - her | t | Don't match the mom. Match the owner, and that's David.
 - the | t | English uses a possessive with family: his mom.
@@ -253,7 +253,7 @@
 + are | "Three people" is plural, so it's "there are."
 - is | . | Match the noun that follows. Three people means "are."
 - be | p | "There be three people" is how you'd warn a crew about dragons.
-- have | t | English never says "there have" for existence.
+- have | t | "There have" can't introduce a plural noun directly. Use "there are," or "there have been."
 ? ___ is important to drink water.
 + It | "It" holds the subject spot, and the real idea comes later.
 - (no word) | t | A sentence can't start with "Is" unless it's a question.

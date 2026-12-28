@@ -4,9 +4,9 @@
 + I really like this song. | "Really" goes before the main verb.
 - I like really this song. | t | Don't put an adverb between the verb and its object.
 - This song I like really. | m | It sounds like a wise old wizard. Start with the subject.
-? She ___ late.
+? She ___ late. (normal statement, no emphasis)
 + is always | "Always" goes after "be."
-- always is | . | That order is only for strong emphasis.
+- always is | . | That order is only for strong emphasis. In a normal statement, put "always" after "is."
 - always | c | The verb "is" is missing.
 ? I ___ breakfast.
 + never eat | "Never" goes before the main verb.
@@ -89,10 +89,10 @@
 + well | You're describing "speaks," a verb, so use the adverb.
 - good | . | "Good" describes nouns: "good English." You'll hear this casually, but "well" is standard.
 - goodly | m | "Goodly" is for knights and harvests.
-? He drives too ___.
+? He drives too ___. (in careful writing)
 + fast | "Fast" is both an adjective and an adverb.
 - fastly | b | "Fastly" isn't a word.
-- quick | . | Use "quickly" to describe a verb. "Fast" is the natural word for driving.
+- quick | . | "Quick" is informal as an adverb. In careful writing, use "quickly"; "fast" is the natural flat adverb here.
 ? I worked ___ today.
 + hard | "Hard" is both an adjective and an adverb.
 - hardly | . | "Hardly" means "almost not," so you just said you did nothing.
@@ -108,7 +108,7 @@
 - By fortune | m | "By fortune, I found my keys, sire."
 ? I see him ___ day. (Monday, Tuesday, Wednesday...)
 + every | "Every day" means each day, and it's two words.
-- all | t | "All day" means from morning until night.
+- all | . | "All day" means from morning until night, not every day.
 - everyday's | . | "Everyday" is one word only as an adjective: everyday clothes.
 
 # too-enough | Building sentences | Too, enough, so, such, very | Too = more than is okay. Enough goes after adjectives and before nouns. So + adjective. Such a + adjective + noun.
@@ -134,7 +134,7 @@
 ? I ___ like it.
 + really | "Really" works with verbs.
 - very | t | "Very" only goes with adjectives and adverbs. You can say "I like it very much."
-- too | . | "Too" in this spot doesn't mean "a lot."
+- such | c | "Such" goes with nouns: "such a nice day." Use "really" before a verb.
 
 # prep-time | Prepositions | In, on, at for time | At a clock time, on a day or date, in a month, year, or season.
 ? My birthday is ___ July.
@@ -149,7 +149,7 @@
 + at | Clock times take "at."
 - on | . | "On" is for days.
 - in | t | "In" is for months, years, and parts of the day.
-? I can't sleep ___ night.
+? I can't sleep ___ night. (in general)
 + at | It's in the morning, in the afternoon, but at night.
 - in the | . | "In the night" is about one moment in the middle of a night. For general use, say "at night."
 - on | . | The set phrase is "at night."
@@ -161,7 +161,7 @@
 ! I'll finish it [until] Friday. | by | A deadline takes "by." "Until" means it continues up to then.
 ? I'll be back ___ ten minutes.
 + in | "In ten minutes" means ten minutes from now.
-- after | t | From now, use "in." "After ten minutes" is for telling a past story.
+- since | t | "Since" needs a starting point in the past: "since Monday." Use "in" for a length of time from now.
 - at | . | "At" goes with a clock time.
 ? What are you doing ___ the weekend?
 + on | Americans say "on the weekend" or "this weekend."
@@ -197,7 +197,7 @@
 - on | . | Not unless he's on the roof.
 ? Have you ever been ___ Mexico?
 + to | "Been to" means visited.
-- in | . | For a visit in your life, use "been to."
+- on | . | "On" doesn't go with countries. Use "been to."
 - at | . | "At" doesn't go with countries.
 
 # prep-verbs | Prepositions | Words that need a preposition | These pairs are fixed: depend on, listen to, married to, good at. Memorize them as one unit.
@@ -210,10 +210,10 @@
 + to | "Listen" always needs "to" before its object.
 - (no word) | c | You hear music, but you listen to it.
 - at | . | You look at something, but you listen to it.
-? She's married ___ a doctor.
-+ to | The phrase is "married to."
+? She is married ___ a doctor.
++ to | The phrase is "married to." ("She married a doctor" is also fine, without "is.")
 - with | t | Many languages say "with," but English says "to."
-- (no word) | c | "She married a doctor" works, but "is married" needs "to."
+- (no word) | c | "She is married a doctor" is missing "to." Say "She is married to a doctor."
 ? We need to discuss ___ the budget.
 + (no word) | "Discuss" takes its object directly.
 - about | t | You talk about something, but you just discuss it.
@@ -237,14 +237,14 @@
 ? It's too loud. ___.
 + Turn it down | The pronoun goes in the middle.
 - Turn down it | t | With it, them, or me, split the phrasal verb.
-- Lower its volume | r | Your phone might say this. A person wouldn't.
+- Turning it down | c | That isn't a complete command. Say "Turn it down."
 ? Can you pick me ___ at five?
 + up | "Pick up" means to get someone with a car.
 - (no word) | c | "Pick me" means "choose me."
 - out | . | "Pick out" means to select.
 ? I need to ___ the meeting to Friday.
 + push back | "Push back" means to move to a later time.
-- push | c | Without "back," it's unclear. Think "push back" or "move."
+- push over | c | "Push over" means to knock something down. To move an event later, say "push back."
 - give up | . | "Give up" means to quit.
 - throw out | . | "Throw out" means to put in the trash.
 ? We ___ milk.
@@ -254,7 +254,7 @@
 ? Please ___ the lights.
 + turn off | Lights and machines are turned on and off.
 - close | t | You close doors. You turn off lights.
-- extinguish | m | Are they candles? If not, "turn off."
+- turn of | . | The phrasal verb is "turn off," with two f's.
 ! I'm looking [after] my keys. Have you seen them? | for | "Look for" means to try to find. "Look after" means to take care of.
 ? They called ___ the wedding.
 + off | "Call off" means to cancel.
@@ -452,16 +452,16 @@
 # american-british | Sounding American | American, not British | Both are correct English. These are the versions people use in the United States.
 ? She's ___ a lot better.
 + gotten | Americans use "gotten" for "become."
-- got | . | "Has got better" is British.
+- got | . | "Has got better" is usual in British English. In American English, "gotten" is the usual form for "become."
 - get | c | After "has," you need a participle.
 ? He had surgery, so he's ___.
 + in the hospital | Americans keep "the" when someone is a patient.
 - in hospital | . | That's British. Americans say "in the hospital."
 - on the hospital | t | He'd be up on the roof.
-? ___ a new car?
+? ___ a new car? (a standard American question)
 + Do you have | It's the everyday American question.
 - Have you | m | "Have you a new car?" sounds like an old British film.
-- You have | c | The normal question needs "do."
+- You have | . | "You have a new car?" can work casually with rising intonation, but the standard question needs "do."
 ? My team ___ winning.
 + is | Americans treat a team, company, or family as one unit.
 - are | . | "My team are" is British.

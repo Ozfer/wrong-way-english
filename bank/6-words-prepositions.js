@@ -71,7 +71,7 @@
 # all-both | Nouns and articles | All, both, each, every, none, whole | Both, either, and neither are for two. Each and every take a singular noun and verb. All is for three or more, or everything.
 ? I tried two places, but ___ was open.
 + neither | It means not one of the two.
-- none | . | For exactly two, use "neither."
+- both | . | "Both" is positive and plural: "Both were open." Here neither one was.
 - either | . | "Either" isn't negative by itself.
 ? ___ my parents are teachers.
 + Both | It means the two of them.
@@ -160,7 +160,7 @@
 - the best | . | Use the comparative on both sides.
 ? She makes twice ___ me.
 + as much as | Twice as much as.
-- more than | t | With "twice," use "as...as."
+- than | t | With "twice," use "as much as," not "than."
 - as much than | . | "As" pairs with "as."
 ! He's the [most tall] player on the team. | tallest | Short adjectives take -est.
 ? It's the best movie I've ___ seen.
@@ -180,11 +180,11 @@
 ? I don't ___ know his name.
 + even | "Even" goes between "don't" and the verb.
 - same | t | It's a direct translation. The word is "even."
-- ever | . | "Ever" is about time.
-? He ran, ___ he was hurt.
+- too | . | "Too" means also and doesn't fit before a verb here. Use "even" for emphasis.
+? He ran, ___ he was hurt. (he really was hurt)
 + even though | Even though + a full sentence.
 - even | c | "Even" can't join two sentences by itself.
-- even if | . | "Even if" is for something that may not be true. He really was hurt.
+- even if | . | "Even if" is for something that may not be true. The hint says he really was hurt, so use "even though."
 ? It was ___ nice day.
 + quite a | "Quite" goes before "a": quite a nice day.
 - a quite | t | The usual order is "quite a," not "a quite."
@@ -195,9 +195,9 @@
 - too | . | "Too" doesn't go with comparatives.
 
 # conditions-more | Building sentences | In case, as long as, unless | In case = as a precaution. As long as = only if. Unless = except if. By the time = not later than when.
-? Take my number ___ you get lost.
+? Take my number ___ you get lost. (as a precaution)
 + in case | It's a precaution before a possible problem.
-- if | . | Then they'd have to get lost before taking your number.
+- if | . | The hint says this is a precaution taken beforehand. "If" makes it a condition, so use "in case."
 - in case of | . | "In case of" goes before a noun: "in case of fire."
 ? You can borrow it ___ you bring it back.
 + as long as | It means "only if."
@@ -218,9 +218,9 @@
 - in while | t | It's "during."
 
 # like-as | Building sentences | Like, as, as if | Like + noun = similar to. As + a job or role = in that role. As if and like + a sentence = how it seems.
-? She works ___ a nurse.
+? She works ___ a nurse. (She really is a nurse.)
 + as | It's her real job.
-- like | t | That means she isn't a nurse, but acts like one.
+- like | t | "Like" means she isn't a nurse, but acts like one. The hint says she really is a nurse, so use "as."
 - how | t | Some languages use "how" here. English uses "as."
 ? He eats ___ a horse.
 + like | It's a comparison. He isn't a horse.
@@ -247,7 +247,7 @@
 - at time | t | It's "on time."
 ? We got home just ___ for dinner.
 + in time | It means soon enough.
-- on time | . | "Just in time for" is the phrase.
+- at time | . | "At time" isn't a phrase. "Just in time for" means before it was too late.
 - by time | t | It's "in time."
 ? The best part is ___ the end of the movie.
 + at | At the end of + noun.
@@ -255,7 +255,7 @@
 - on | t | It's "at the end of."
 ? We argued for an hour, but ___ we agreed.
 + in the end | It means finally.
-- at the end | . | That needs "of" something.
+- at end | . | "At end" is missing words. Use "in the end" to mean finally, or "at the end of the hour" to name the endpoint.
 - to the end | t | It's "in the end."
 ? I go to work ___ car.
 + by | By + transportation, with no article.
@@ -288,9 +288,9 @@
 + in | An increase or decrease in something.
 - of | t | "Of" goes with the amount: "an increase of 5%."
 - on | t | It's "increase in."
-? I'm tired ___ waiting.
+? I'm tired ___ waiting. (fed up)
 + of | "Tired of" means fed up with.
-- from | t | "Tired from" gives a physical cause. For being fed up, it's "of."
+- from | t | "Tired from" gives a physical cause. The hint "fed up" means "tired of."
 - to | t | It's "tired of" plus -ing.
 ? I'm so proud ___ you!
 + of | It's "proud of."
@@ -326,7 +326,7 @@
 ? I spend too much money ___ food.
 + on | You spend money on something.
 - in | t | It's "spend on."
-- for | t | "Pay for," but "spend on."
+- at | t | "At" describes a place, not what you buy. Use "spend money on food."
 ? I dreamed ___ you last night.
 + about | You dream about someone.
 - with | t | Many languages say "with." English says "about."
@@ -336,17 +336,17 @@
 - Call to | t | You call someone, with no "to."
 - Call with | t | It's just "call me."
 ! He reminds me [to] my uncle. | of | Someone reminds you of someone else.
-? Somebody broke ___ my car.
+? Somebody broke ___ my car. (entered by force)
 + into | "Break into" means to enter by force.
-- (no word) | . | That means they damaged it.
+- (no word) | . | "Broke my car" means damaged it. The hint says someone entered by force, so use "broke into."
 - to | t | It's "break into."
-? I ran ___ an old friend today.
+? I ran ___ an old friend today. (met by chance)
 + into | "Run into" means to meet by chance.
-- over | . | Call an ambulance.
+- over | . | "Ran over" means hit with a car. The hint says met by chance, so use "ran into."
 - to | . | That means you ran toward them.
 ? The book is divided ___ three parts.
 + into | You divide something into parts.
-- in | t | "Into" is the standard choice.
+- for | t | "For" shows purpose, not the parts. Use "divided into."
 - to | t | It's "divide into."
 
 # phrasal-in-out | Prepositions | Phrasal verbs: in and out | Check in, fill out, find out, work out, hand in, drop out, figure out. Learn each one as a single verb.
@@ -371,9 +371,9 @@
 - fell out | . | "Fall out with" means to argue and stop being friends.
 - dropped off | . | That means to deliver, or to fall asleep.
 ! Don't worry, everything will work [in]. | out | "Work out" means to end well.
-? Want to ___ tonight?
+? Want to ___ tonight? (at a restaurant, not outdoors)
 + eat out | It means to eat at a restaurant.
-- eat outside | . | That means outdoors, maybe on the grass.
+- eat outside | . | "Eat outside" means outdoors, not at a restaurant. The hint points to "eat out."
 - eat off | . | That isn't the phrase.
 
 # phrasal-on-off | Prepositions | Phrasal verbs: on and off | Put on, take off, go on, put off, drop off, try on, show off, get along.
@@ -391,12 +391,12 @@
 - passing | t | It's a direct translation.
 ? Can I ___ these shoes?
 + try on | It means to see if they fit.
-- try | c | For clothes, use "try on."
+- try in | c | "Try in" isn't the phrase. For clothes, use "try on."
 - prove | t | It's a false friend from other languages.
-? Stop putting it ___!
+? Stop putting it ___! (delaying it)
 + off | "Put off" means to delay.
-- on | . | That's for clothes.
-- out | . | That's for fires.
+- on | . | "Put on" is for clothes. The hint is about delaying, so use "put off."
+- out | . | "Put out" is for fires. The hint is about delaying, so use "put off."
 ! Can you drop me [out] at the airport? | off | "Drop off" means to take someone somewhere and leave them there.
 ? Keep ___!
 + going | "Keep going" or "keep on going" means don't stop.
@@ -408,10 +408,10 @@
 + grew up | It means to spend your childhood.
 - grew | c | "I grew in Kansas" is what corn says.
 - was grown | t | So is this.
-? Don't ___! You're so close.
+? Don't ___! You're so close. (quit trying)
 + give up | It means to stop trying.
 - give | c | You need "up."
-- give in | . | "Give in" means to finally agree under pressure.
+- give out | . | "Give out" means hand out or stop working. For quitting, say "give up."
 ? ___! You're driving too fast.
 + Slow down | It means go slower.
 - Slow up down | b | Use "up" or "down," not both.
@@ -433,15 +433,15 @@
 # phrasal-away-back | Prepositions | Phrasal verbs: away and back | Back = returning. Away = leaving or removing. Give back, call back, throw away, put away, get away with.
 ? I'll call you ___.
 + back | It means to return a call.
-- again | . | That means one more time, not a return call.
+- for | t | "Call for" means demand or collect. To return a call, say "call back."
 - behind | t | It's "back."
-? Can you give it ___ when you're done?
+? Can you give it ___ when you're done? (return it to me)
 + back | It means to return it.
-- away | . | That means to give it to someone for free.
+- away | . | "Give it away" means donate it. The hint says return it, so use "give it back."
 - return | t | Say "give it back" or "return it."
 ? Don't ___ that box. I need it.
 + throw away | It means to put in the trash.
-- throw | c | That means toss it across the room.
+- threw away | c | After "don't," use the base verb: "throw away."
 - throw up | . | Please don't. That means vomit.
 ? They ran ___ from the police.
 + away | It means to escape.

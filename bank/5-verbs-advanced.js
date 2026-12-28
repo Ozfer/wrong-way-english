@@ -6,7 +6,7 @@
 - Did you been running | b | "Been" goes with "have," not "did."
 ? I've ___ three emails this morning.
 + written | You're counting finished results, so use have + participle.
-- been writing | . | That focuses on the activity. With a number of finished things, use "written."
+- been write | t | After "been," use -ing: "been writing." But with a number of finished emails, use "have written."
 - wrote | . | After "have," use the participle: write → wrote → written.
 ? It ___ all day, and it still hasn't stopped.
 + has been raining | It started earlier and is still going.
@@ -25,7 +25,7 @@
 # have-got | Present tense | Have and have got | "I have" and "I've got" both mean possession. Questions in American English use "do you have." For actions like have lunch or have fun, don't use "got."
 ? I've ___ a headache.
 + got | "I've got" means "I have."
-- gotten | . | "Gotten" means received or become. For having something, it's "I've got."
+- got to | . | "Have got to" means "must": "I've got to go." For having a headache, say "I've got a headache."
 - get | c | The phrase is "I've got."
 ? ___ a pen I could borrow?
 + Do you have | It's the everyday American question.
@@ -33,18 +33,19 @@
 - Have you | m | Possible in an old British novel. Americans say "Do you have."
 ? We ___ a great time last night.
 + had | "Have a great time" is the phrase, and the past is "had."
-- had got | t | "Got" is only for possession, not experiences.
+- had got | t | "Have got" is for possession or needs, not experiences like a great time. Use "had" for experiences.
 - have | c | "Last night" is over, so it's "had."
 ? She ___ any brothers.
 + doesn't have | The American negative is "doesn't have."
 - hasn't | m | "She hasn't any brothers" sounds like a tea party in 1910.
 - doesn't has | . | After "doesn't," use the basic verb.
 ! He [have] got a new job. | has | "He" takes "has": he has got, or he's got.
+& He's got a new job.
 
 # future-forms | Future, modals, and more verbs | Will be doing, will have done | Will be + -ing is for an action in progress at a future time. Will have + participle is for something finished before a future time. Schedules can use the simple present.
-? Don't call at 8. We ___ dinner.
+? Don't call at 8. We ___ dinner. (at 8, in progress)
 + 'll be having | It'll be in progress at that time.
-- have | . | You mean one specific future time, so use "will be having."
+- have | . | The hint says it's in progress at that time, so use "will be having."
 - 'll been having | b | After "will," it's always "be."
 ? By next June, I ___ school.
 + will have finished | It'll be done before that point: will have + participle.
@@ -69,7 +70,7 @@
 + be able to | "Can" has no "to" form, so use "be able to."
 - can | t | "To can" doesn't exist in this sense.
 - able to | c | "Be" is missing.
-? The fire spread fast, but everyone ___ escape.
+? The fire spread fast, but everyone ___ escape. (one successful escape, not general ability)
 + was able to | They managed it on one occasion, so use "was able to."
 - could | . | "Could" is for general past ability. For one success, use "was able to" or "managed to."
 - can | c | The story is in the past.
@@ -82,6 +83,7 @@
 - mustn't be | . | In American English, a negative guess like this is "can't be."
 - don't be | t | That's an order, not a guess.
 ! She [maybe] call you tonight. | might | "Maybe" is an adverb. Before a verb, use "might" or "may."
+& She may call you tonight.
 ? ___ we'll go to the lake.
 + Maybe | One word at the start of a sentence means "perhaps."
 - May be | . | As two words, it's a verb: "It may be cold."
@@ -258,9 +260,9 @@
 + for | It's hard for someone to do something.
 - to | t | Before the person, use "for."
 - of | t | "Of" goes with character: "It's nice of him." Difficulty takes "for."
-? It was nice ___ you to help.
+? It was nice ___ you to help. (you are kind)
 + of | For someone's character, use "of": nice of, kind of, rude of.
-- for | t | That would mean the experience was pleasant for you.
+- for | t | "Nice for you" means the experience was pleasant for you. The hint is about your kind character, so use "of."
 - from | t | It's "nice of you."
 ! She's afraid [to] dogs. | of | "Afraid of" goes with a noun or -ing.
 ? This box is easy ___.
@@ -300,10 +302,10 @@
 + yet | "Yet" goes at the end of a question.
 - still | t | "Still" is for something continuing.
 - until now | t | English uses "yet."
-? I'm ___ hungry. I need another one.
+? I'm ___ hungry. I need another one. (It hasn't stopped.)
 + still | It hasn't stopped.
 - yet | m | "I'm yet hungry" is something a monk would say.
-- already | . | "Already" means sooner than expected, and it doesn't fit "another one."
+- already | . | "Already" means sooner than expected. The hint says the hunger is continuing, so use "still."
 ? He doesn't live here ___.
 + anymore | It was true before, but not now.
 - no more | t | "Doesn't" is already negative.

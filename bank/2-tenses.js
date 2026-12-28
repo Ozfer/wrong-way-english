@@ -31,14 +31,14 @@
 ? He ___ a lot of money.
 + makes | "He" means the verb takes -s.
 - make | c | It's a small -s, but leaving it out is very noticeable.
-- does make | m | Without a reason to stress it, extra "does" sounds like Shakespeare. Say "makes."
+- making | t | "Making" needs "is": "He is making money." For a simple fact, use "makes."
 = My son ___ (go) to school by bus every day. | goes | "Go" adds -es: goes.
 = She usually ___ (study) at night. | studies | Consonant plus y changes to -ies: study → studies.
 ! My boss always [talk] too fast. | talks | One boss equals "he" or "she," so the verb takes -s.
 ? The store ___ at nine.
 + closes | One store equals "it," so the verb takes -s.
 - close | c | A single thing needs the -s too.
-- is close | t | That means the store is nearby, or it's just missing an ending.
+- is close | t | "The store is close" means it's nearby, not "it closes." For the schedule, use "closes."
 ? He ___ two kids.
 + has | "Have" is irregular: I have, he has.
 - have | c | With he, she, and it, "have" changes to "has."
@@ -54,9 +54,9 @@
 + is sleeping | It's happening right now, so use "is" plus -ing.
 - sleeps | m | That describes a habit. For right now, use "is sleeping."
 - sleeping | c | You need "is" before -ing.
-? I ___ to the gym every Monday.
+? I ___ to the gym every Monday. (a regular habit, not a temporary plan)
 + go | A repeated habit takes the simple present.
-- am going | . | That's for right now or a plan. "Every Monday" is a habit.
+- am going | . | The continuous is for right now or a temporary plan. The hint says it's a regular habit, so use the simple present.
 - going | c | An -ing verb can't be the main verb alone.
 ? I ___ what you mean.
 + know | "Know" is a state, not an action, so it doesn't take -ing.
@@ -104,7 +104,7 @@
 ? ___ you like it here?
 + Do | Most present-tense questions start with "do" or "does."
 - Are | . | "Are" doesn't go with a base verb like "like."
-- (no word) | c | "You like it here?" can work as a surprised check, but the normal question needs "do."
+- Does | . | "Does" is for he, she, and it. With "you," use "do."
 ? Where ___?
 + do you live | Question word, helper, subject, verb.
 - you live | c | The helper "do" is missing.
@@ -126,8 +126,8 @@
 ! Where [you are] going? | are you | In a question, "are" goes before "you."
 ? Who ___ you that?
 + told | When "who" is the subject, you don't need "did."
-- did told | b | There's no "did" here, and "did" never goes with a past form.
-- did tell | . | This only works for strong emphasis. The normal question is "Who told you that?"
+- did told | b | "Who" is the subject, so don't add "did." Also, "did" never goes with a past form like "told."
+- tell | c | The sentence is about the past, so use "told," not the basic verb.
 ? ___ to the store with me?
 + Do you want to go | A normal, friendly way to invite someone.
 - You want go | c | It's missing "do" and "to."
@@ -152,11 +152,12 @@
 - nobody | t | Two negatives. Many languages double them, but standard English doesn't.
 - somebody | . | In negatives, "some" words change to "any" words.
 ! I don't have [no] idea. | any | Pick one negative: "I don't have any idea" or "I have no idea."
+& I have no idea.
 ? ___ worry about it.
 + Don't | Negative commands start with "don't."
 - No | c | "No" can't go in front of a verb to stop someone.
 - Not | c | You need "do": "don't worry."
-- Worry not and don't | m | Pick a century. This one says "don't worry."
+- Doesn't | c | "Doesn't" is for he, she, or it, not a command. Say "Don't worry."
 ? I ___ eat breakfast.
 + never | "Never" is already negative, so it goes with a plain verb.
 - don't never | . | Two negatives. Say "I never eat" or "I don't ever eat."
@@ -270,7 +271,8 @@
 + gone | "Has gone" means she's still there.
 - went | . | After "has," use the participle: go → went → gone.
 - go | c | "Has" needs a participle after it.
-! I have [went] there twice. | been | After "have," use a participle. For places you've visited and come back from, that's "been."
+! I have [went] there twice. | been | After "have," use a participle: "gone" or "been," never "went." For a visit you came back from, "been" is the usual choice.
+& I have gone there twice.
 ? We ___ three meetings so far today.
 + have had | "So far today" isn't finished, so use "have" plus "had."
 - have | . | That's the present tense. "So far" looks back from the past up to now.
@@ -338,7 +340,7 @@
 ? I'm used to ___ up early.
 + getting | "Be used to" takes -ing.
 - get | . | You're thinking of "I used to get up early," which means you stopped.
-- got | . | After "used to," it's never a past form.
+- got | . | "Be used to" takes -ing: "I'm used to getting up early."
 ? Did you ___ live in Texas?
 + use to | After "did," the -d disappears, just like other verbs.
 - used to | . | "Did" already has the past tense. You'll see this written a lot, but "use to" is the standard form.
