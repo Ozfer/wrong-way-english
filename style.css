@@ -1,3 +1,7 @@
+@font-face { font-family: "Overpass"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/overpass-400.woff2") format("woff2"); }
+@font-face { font-family: "Overpass"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/overpass-600.woff2") format("woff2"); }
+@font-face { font-family: "Overpass"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/overpass-800.woff2") format("woff2"); }
+
 :root {
   --road: #e8ebea; --plate: #fff; --ink: #16191a; --soft: #525b5e; --line: #c3cac9;
   --green: #00593f; --green-text: #00593f; --red: #b3131b; --yellow: #ffcc00;

@@ -10,6 +10,18 @@ const topics = parseBank(globalThis.BANK), errors = [], ids = new Set();
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const f of fs.readdirSync(path.join(root, "bank"))) if (!html.includes("bank/" + f)) errors.push("index.html doesn't load " + f);
 
+// Every local file the page, manifest, styles, and offline cache ask for must exist.
+for (const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
+  if (!/^(https?:|data:|mailto:)/.test(m[1]) && !fs.existsSync(path.join(root, m[1]))) errors.push("index.html links to missing " + m[1]);
+}
+const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.webmanifest"), "utf8"));
+for (const icon of manifest.icons) if (!fs.existsSync(path.join(root, icon.src))) errors.push("manifest icon missing: " + icon.src);
+const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
+for (const m of css.matchAll(/url\("([^"]+)"\)/g)) if (!fs.existsSync(path.join(root, m[1]))) errors.push("style.css points to missing " + m[1]);
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8"), coreBlock = sw.match(/const CORE = \[([\s\S]*?)\];/);
+if (!coreBlock) errors.push("sw.js has no CORE list");
+else for (const m of coreBlock[1].matchAll(/"([^"]+)"/g)) if (m[1] !== "./" && !fs.existsSync(path.join(root, m[1]))) errors.push("sw.js caches a missing file: " + m[1]);
+
 const counts = { choose: 0, tap: 0, type: 0, story: 0 };
 let reasons = 0, sentences = 0, retype = 0;
 for (const t of topics) for (const q of t.questions) {

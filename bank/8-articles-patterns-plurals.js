@@ -78,8 +78,9 @@
 - at the school | . | That's about the building, like a parent visiting.
 - at a school | . | That's any school building.
 ? The plumber is ___ fixing a pipe. (He isn't a student.)
-+ at the school | He's in the building for another reason, so it takes "the."
-- at school | . | That makes him sound like a student.
++ at the school | He's at the building for work, not enrolled there, so "at the school" takes "the."
+& The plumber is fixing a pipe at the school.
+- at school | . | No "the" makes it sound like he's a student, which he isn't.
 - on school | t | The preposition is "at."
 ? He went ___ early because he was tired. (to sleep)
 + to bed | "Go to bed" means go to sleep.
@@ -113,7 +114,7 @@
 ! My glasses [is] on the desk. | are | The glasses you wear are always plural.
 ! I like your [short]. Where did you get them? | shorts | The clothing is always "shorts."
 ! We found three [mouses] in the garage. | mice | One mouse, two mice.
-! A few [gooses] were crossing the road. | geese | One goose, two geese.
+! A few [gooses] were crossing the road. | geese | The plural of goose is geese, not "gooses."
 ! The [knifes] are in the top drawer. | knives | Knife → knives, wife → wives, life → lives.
 ! The storm damaged a lot of [rooves]. | roofs | Not every -f word changes: roofs, chiefs, beliefs.
 ! He has lots of new [clothe]. | clothes | "Clothes" is always plural. For one, say "a piece of clothing."

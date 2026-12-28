@@ -24,25 +24,29 @@
         const p = parts(body);
         if (p.length !== 4) bad("a topic needs 4 parts");
         topic = { id: p[0], group: p[1], title: p[2], rule: p[3], questions: [] };
+        q = null;
         topics.push(topic);
       } else if (mark === "@") {
         topic = topics.find((t) => t.id === body); // add to a topic defined earlier
+        q = null;
         if (!topic) bad("no such topic");
       } else if (mark === "?") {
-        add({ type: "choose", prompt: body, options: [] });
+        add({ type: "choose", prompt: body, options: [], accept: [] });
       } else if (mark === "+") {
+        if (q?.type !== "choose") bad("a right answer needs a ? or > question");
         const p = parts(body);
         if (p.length !== 2) bad("a right answer needs 2 parts");
         q.options.push({ text: p[0], right: true, why: p[1] });
         q.id += "-" + hash(p[0]); // several questions share the prompt "Which one is right?"
       } else if (mark === "-") {
+        if (q?.type !== "choose") bad("a wrong answer needs a ? or > question");
         const p = parts(body);
         if (p.length !== 3) bad("a wrong answer needs 3 parts");
         q.options.push({ text: p[0], vibe: p[1], why: p[2] });
       } else if (mark === ">") {
         add({ type: "choose", change: true, prompt: body, options: [], accept: [] });
       } else if (mark === "&") {
-        if (!q?.accept) bad("another accepted answer needs a > question");
+        if (!q?.accept) bad("another accepted answer needs a ?, ! or > question");
         q.accept.push(body);
       } else if (mark === "~") {
         add({ type: "story", texts: body.split("[]"), blanks: [] });
@@ -53,7 +57,7 @@
       } else if (mark === "!") {
         const p = parts(body), m = p[0].match(/^(.*)\[(.+)\](.*)$/);
         if (p.length !== 3 || !m) bad("a tap question needs 3 parts and [brackets]");
-        add({ type: "tap", before: m[1], wrong: m[2], after: m[3], fix: p[1] === "(delete)" ? "" : p[1], why: p[2] });
+        add({ type: "tap", before: m[1], wrong: m[2], after: m[3], fix: p[1] === "(delete)" ? "" : p[1], why: p[2], accept: [] });
       } else if (mark === "=") {
         const p = parts(body);
         if (p.length !== 3) bad("a typing question needs 3 parts");
@@ -123,33 +127,35 @@
   const strict = (s) => s.replace(/[’‘]/g, "'").replace(/[.!?]+$/, "").replace(/\s+/g, " ").trim();
 
   // Turns a question into a sentence to produce, or returns null if it isn't one.
-  // { target, context, wrongs: [{ text, option }] }
+  // { target, prompt?, context, accept, wrongs: [{ text, option }] }
   function drill(q) {
     if (q.type === "type" || q.type === "story") return null;
     if (q.change) {
       const at = q.prompt.indexOf(": "), right = q.options.find((o) => o.right);
-      return { change: { task: q.prompt.slice(0, at), source: q.prompt.slice(at + 2) }, target: right.text, accept: q.accept, context: "",
+      return { change: { task: q.prompt.slice(0, at), source: q.prompt.slice(at + 2) }, target: right.text, accept: q.accept || [], context: "",
         wrongs: q.options.filter((o) => !o.right).map((o) => ({ text: o.text, option: o })) };
     }
     if (q.type === "tap") {
       if (/"/.test(q.before + q.after)) return null;
-      return { target: solved(q), context: "", wrongs: [{ text: tidy(q.before + q.wrong + q.after), option: { why: q.why } }] };
+      return { target: solved(q), prompt: tidy(q.before + q.wrong + q.after), accept: q.accept || [], context: "",
+        wrongs: [{ text: tidy(q.before + q.wrong + q.after), option: { why: q.why } }] };
     }
     const right = q.options.find((o) => o.right).text, wrongs = q.options.filter((o) => !o.right);
     if (!q.prompt.includes("___")) {
       if (!/[.?!]$/.test(right) || /"/.test(right) || right.split(" ").length < 3) return null;
-      return { target: right, context: /^Which/.test(q.prompt) ? "" : q.prompt, wrongs: wrongs.map((o) => ({ text: o.text, option: o })) };
+      return { target: right, accept: q.accept || [], context: /^Which/.test(q.prompt) ? "" : q.prompt,
+        wrongs: wrongs.map((o) => ({ text: o.text, option: o })) };
     }
     if (/"/.test(q.prompt)) return null;
-    // Only the sentence with the blank gets built. The rest is shown as context.
+    // Only the sentence with the blank gets built. The prompt shows where it belongs.
     const hint = (q.prompt.match(/ \([^)]*\)$/) || [""])[0];
     const bits = q.prompt.slice(0, q.prompt.length - hint.length).split(/(?<=[.!?]) +/);
     const at = bits.findIndex((b) => b.includes("___"));
     const make = (text) => fill({ prompt: bits[at] }, text);
     const target = make(right);
     if (words(target).length < 3) return null;
-    const context = [...bits.map((b, i) => (i === at ? "…" : b)), hint.trim()].filter(Boolean).join(" ");
-    return { target, context: context === "…" ? "" : context, wrongs: wrongs.map((o) => ({ text: make(o.text), option: o })) };
+    return { target, accept: q.accept || [], context: q.prompt,
+      wrongs: wrongs.map((o) => ({ text: make(o.text), option: o })) };
   }
 
   // Extra words that would tempt someone, taken from the wrong answers.

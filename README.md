@@ -32,7 +32,7 @@ Questions are plain text in `bank/`. Each line starts with a marker:
     ~ A story with [] blanks for a, an, the, or no word
     * the | why (one line per blank, "-" for no word, "/" between answers that both work)
     > Make it negative: She works here. (then + and - lines)
-    & Another accepted answer for a > question
+    & Another accepted full sentence for a ?, ! or > sentence drill
     = Typing question with a ___ (hint). | answer/another answer | why
 
 New topics also need a place in the course: add the id to a unit in `course.js`.
@@ -48,3 +48,5 @@ Then check your work:
 ## License
 
 GNU General Public License, version 3, with an extra permission for app stores. See [LICENSE](LICENSE) and [LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md).
+
+The bundled Overpass font is licensed under the SIL Open Font License; see [fonts/OFL.txt](fonts/OFL.txt).
