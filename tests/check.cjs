@@ -5,12 +5,12 @@ globalThis.window = globalThis;
 for (const f of fs.readdirSync(path.join(root, "bank")).sort()) require(path.join(root, "bank", f));
 require(path.join(root, "parse.js"));
 require(path.join(root, "course.js"));
-const { parseBank, solved, fill, drill, decoys, broken, matches, words } = globalThis.Grammar;
+const { parseBank, solved, fill, drill, decoys, broken, matches, words, storyParts } = globalThis.Grammar;
 const topics = parseBank(globalThis.BANK), errors = [], ids = new Set();
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const f of fs.readdirSync(path.join(root, "bank"))) if (!html.includes("bank/" + f)) errors.push("index.html doesn't load " + f);
 
-const counts = { choose: 0, tap: 0, type: 0 };
+const counts = { choose: 0, tap: 0, type: 0, story: 0 };
 let reasons = 0, sentences = 0, retype = 0;
 for (const t of topics) for (const q of t.questions) {
   const bad = (m) => errors.push(`${t.id}: ${m}: ${q.prompt || q.before + q.wrong + q.after}`);
@@ -22,11 +22,21 @@ for (const t of topics) for (const q of t.questions) {
     if (new Set(q.options.map((o) => fill(q, o.text))).size !== q.options.length) bad("two options make the same sentence");
     for (const o of q.options) { if (o.why.length < 10) bad("reason too short"); if (!o.right) { reasons++; if (!".cmprtb".includes(o.vibe) || o.vibe.length !== 1) bad("unknown vibe"); } }
   }
-  if (q.type !== "tap" && (q.prompt.match(/___/g) || []).length > 1) bad("too many blanks");
+  if (q.type === "story") {
+    if (q.texts.length !== q.blanks.length + 1) bad("blanks and answers don't match");
+    for (const b of q.blanks) for (const a of b.answers) if (!["a", "an", "the", ""].includes(a)) bad("unknown story answer: " + a);
+    const text = solved(q);
+    for (const [, art, next] of text.matchAll(/\b(an?) (\w+)/gi)) if ((art.toLowerCase() === "an") !== /^[aeiou]/i.test(next)) bad(`check "${art} ${next}"`);
+    const open = storyParts(q, []).map((p) => p.text || "[]").join("");
+    if (/\[\] [A-Z]/.test(open.replace(/\[\] (Main|Canada|Grand)/g, ""))) bad("a capital gives the answer away");
+  }
+  if (["choose", "type"].includes(q.type) && (q.prompt.match(/___/g) || []).length > 1) bad("too many blanks");
   const d = drill(q);
   if (d) {
     sentences++;
     if (!matches(d, d.target)) bad("the right sentence isn't accepted");
+    for (const a of d.accept || []) if (!matches(d, a)) bad("an accepted answer is refused: " + a);
+    if (d.change && (!d.change.task || !d.change.source)) bad("needs a task and a sentence, separated by a colon");
     for (const w of d.wrongs) if (broken(d) === w && matches(d, w.text)) bad("the broken sentence is accepted: " + w.text);
     for (const w of d.wrongs) if (w.text.replace(/[.!?]+$/, "") !== d.target.replace(/[.!?]+$/, "") && matches(d, w.text)) bad("a wrong sentence is accepted: " + w.text);
     if (decoys(d).length < 2) bad("needs at least 2 extra words");
@@ -36,7 +46,7 @@ for (const t of topics) for (const q of t.questions) {
   }
   if (/___|\[|\]|\(no word\)|\(delete\)| {2}/.test(solved(q))) bad("unfinished sentence");
 }
-for (const t of topics) if (t.id !== "spelling" && t.questions.filter(drill).length < 4) errors.push(`${t.id}: fewer than 4 whole-sentence drills`);
+for (const t of topics) if (!["spelling", "article-choice"].includes(t.id) && t.questions.filter(drill).length < 4) errors.push(`${t.id}: fewer than 4 whole-sentence drills`);
 if (new Set(topics.map((t) => t.id)).size !== topics.length) errors.push("duplicate topic id");
 
 // The 145-subject checklist, by number. Each subject must point to a topic that teaches it.

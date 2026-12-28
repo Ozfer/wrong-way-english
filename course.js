@@ -1,23 +1,26 @@
 // The course: every topic in teaching order, cut into short lessons. Shared by the site and the tests.
 (function (root) {
   const UNITS = [
-    ["First sentences", "be pronoun-case plurals a-an third-person negatives questions"],
-    ["People, places, things", "the this-that possessives possessive-pronouns it-there zero-article uncountable quantifiers"],
-    ["Every day and right now", "continuous have-got word-order adjectives prep-time prep-place commands numbers"],
-    ["What happened", "past-regular past-irregular didnt past-continuous used-to for-since-ago spelling"],
-    ["Plans and polite requests", "future modals requests able-may-might gerund-infinitive translated confusing-words contractions"],
-    ["Comparing and connecting", "comparatives adverbs too-enough connectors agreement auxiliaries tags modern"],
-    ["Phrasal verbs and prepositions", "phrasal phrasal-in-out phrasal-on-off phrasal-up-down phrasal-away-back prep-verbs verb-prep-more noun-adj-prep time-place-more"],
-    ["Have done and what if", "present-perfect past-of-have-perfect perfect-continuous past-perfect conditionals better-time punctuation american-british"],
-    ["Nouns and pronouns, the hard parts", "the-names noun-noun of-mine all-both some-any-more reflexive relative relative-more whoever"],
-    ["Verbs, the hard parts", "future-forms modal-past wish passive passive-more causative reported ing-or-to prep-ing purpose see-doing"],
-    ["Sounding polished", "compare-more degree-even conditions-more like-as structure inversion"],
+    // [title, topics, test key]. Test keys are saved in people's progress, so never change one.
+    ["First sentences", "be patterns pronoun-case plurals a-an third-person negatives questions", "1"],
+    ["People, places, things", "the this-that possessives possessive-pronouns it-there zero-article uncountable quantifiers", "2"],
+    ["A, the, or nothing, and plurals", "article-choice same-noun always-plural both-ways one-or-many", "articles"],
+    ["Every day and right now", "continuous have-got word-order adjectives prep-time prep-place commands numbers", "3"],
+    ["What happened", "past-regular past-irregular didnt past-continuous used-to for-since-ago spelling", "4"],
+    ["Plans and polite requests", "future modals requests able-may-might gerund-infinitive translated confusing-words contractions", "5"],
+    ["Changing sentences", "make-negative make-question change-time join", "changing"],
+    ["Comparing and connecting", "comparatives adverbs too-enough connectors agreement auxiliaries tags modern", "6"],
+    ["Phrasal verbs and prepositions", "phrasal phrasal-in-out phrasal-on-off phrasal-up-down phrasal-away-back prep-verbs verb-prep-more noun-adj-prep time-place-more", "7"],
+    ["Have done and what if", "present-perfect past-of-have-perfect perfect-continuous past-perfect conditionals better-time punctuation american-british", "8"],
+    ["Nouns and pronouns, the hard parts", "the-names noun-noun of-mine all-both some-any-more reflexive relative relative-more whoever", "9"],
+    ["Verbs, the hard parts", "future-forms modal-past wish passive passive-more causative reported ing-or-to prep-ing purpose see-doing", "10"],
+    ["Sounding polished", "compare-more degree-even conditions-more like-as structure inversion", "11"],
   ];
   const SIZE = 6;
 
   function buildCourse(topics) {
     const steps = [];
-    const units = UNITS.map(([title, ids], u) => {
+    const units = UNITS.map(([title, ids, testKey], u) => {
       const unit = { title, number: u + 1, topics: [], steps: [] };
       const add = (step) => { step.unit = unit; step.at = steps.length; steps.push(step); unit.steps.push(step); };
       for (const id of ids.split(" ")) {
@@ -31,7 +34,7 @@
           add({ key: `${id}/${i + 1}`, topic, part: i + 1, parts: n, questions: topic.questions.slice(cut(i), cut(i + 1)) });
         }
       }
-      add({ key: `test/${u + 1}`, test: true, questions: unit.topics.flatMap((t) => t.questions) });
+      add({ key: `test/${testKey}`, test: true, questions: unit.topics.flatMap((t) => t.questions) });
       return unit;
     });
     return { units, steps };

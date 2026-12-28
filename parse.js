@@ -39,6 +39,17 @@
         const p = parts(body);
         if (p.length !== 3) bad("a wrong answer needs 3 parts");
         q.options.push({ text: p[0], vibe: p[1], why: p[2] });
+      } else if (mark === ">") {
+        add({ type: "choose", change: true, prompt: body, options: [], accept: [] });
+      } else if (mark === "&") {
+        if (!q?.accept) bad("another accepted answer needs a > question");
+        q.accept.push(body);
+      } else if (mark === "~") {
+        add({ type: "story", texts: body.split("[]"), blanks: [] });
+      } else if (mark === "*") {
+        const p = parts(body);
+        if (p.length !== 2 || q?.type !== "story") bad("a story answer needs 2 parts and a ~ story");
+        q.blanks.push({ answers: p[0].split("/").map((a) => (a === "-" ? "" : a)), why: p[1] });
       } else if (mark === "!") {
         const p = parts(body), m = p[0].match(/^(.*)\[(.+)\](.*)$/);
         if (p.length !== 3 || !m) bad("a tap question needs 3 parts and [brackets]");
@@ -60,11 +71,30 @@
     s = s.replace(/\s+/g, " ").replace(/ ([.,!?])/g, "$1").replace(/ '(ll|ve|re|s|m|d)\b/g, "'$1").trim();
     return s.replace(/^(["']?)([a-z])/, (_, a, b) => a + b.toUpperCase());
   };
+  const upper = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  // Splits a story into plain text and blanks, with capitals only where a filled-in sentence starts.
+  // An open blank keeps the next word lowercase, so a capital never gives the answer away.
+  function storyParts(q, picks) {
+    const out = [];
+    let carry = false;
+    q.texts.forEach((text, i) => {
+      if (carry) text = text.replace(/^( *)(\w)/, (_, a, b) => a + b.toUpperCase());
+      out.push({ text });
+      if (i === q.blanks.length) return;
+      const start = /(^|[.?!] )$/.test(q.texts[i]) , word = picks[i];
+      carry = start && word === "";
+      out.push({ blank: i, word: word && start ? upper(word) : word });
+    });
+    return out;
+  }
+  const storyText = (q, picks) => tidy(storyParts(q, picks).map((p) => p.text ?? p.word).join(""));
+
   // The finished, correct sentence for a question.
   function solved(q) {
     return finish(q).replace(/ \([^)]*\)$/, ""); // drop a hint like "(both mom and dad)"
   }
   function finish(q) {
+    if (q.type === "story") return storyText(q, q.blanks.map((b) => b.answers[0]));
     if (q.type === "tap") return tidy(q.before + q.fix + q.after);
     if (q.type === "type") return tidy(q.prompt.replace(/ ?\([^)]*\)/, "").replace("___", q.answers[0]));
     return fill(q, q.options.find((o) => o.right).text);
@@ -95,7 +125,12 @@
   // Turns a question into a sentence to produce, or returns null if it isn't one.
   // { target, context, wrongs: [{ text, option }] }
   function drill(q) {
-    if (q.type === "type") return null;
+    if (q.type === "type" || q.type === "story") return null;
+    if (q.change) {
+      const at = q.prompt.indexOf(": "), right = q.options.find((o) => o.right);
+      return { change: { task: q.prompt.slice(0, at), source: q.prompt.slice(at + 2) }, target: right.text, accept: q.accept, context: "",
+        wrongs: q.options.filter((o) => !o.right).map((o) => ({ text: o.text, option: o })) };
+    }
     if (q.type === "tap") {
       if (/"/.test(q.before + q.after)) return null;
       return { target: solved(q), context: "", wrongs: [{ text: tidy(q.before + q.wrong + q.after), option: { why: q.why } }] };
@@ -136,6 +171,7 @@
     return w && strict(w.text) !== strict(d.target) ? w : null;
   }
   function matches(d, text) {
+    if (d.accept?.some((a) => loose(a) === loose(text))) return true;
     // When a wrong answer differs only by capitals, commas, or a contraction, those have to be exact.
     if (d.wrongs.some((w) => loose(w.text) === loose(d.target))) return strict(text) === strict(d.target);
     return loose(text) === loose(d.target);
@@ -164,5 +200,5 @@
     return out;
   }
 
-  root.Grammar = { parseBank, solved, fill, clean, words, drill, decoys, broken, matches, reason, diff };
+  root.Grammar = { parseBank, solved, fill, clean, words, drill, decoys, broken, matches, reason, diff, storyParts };
 })(globalThis);

@@ -117,3 +117,18 @@ textarea.typed { display: block; resize: none; line-height: 1.35; }
 .verdict .link { display: block; padding-left: 0; margin-bottom: 6px; }
 .counted { font-weight: 600; margin-bottom: 10px !important; }
 .verdict .compare ~ p { margin-top: 10px; }
+
+/* Stories and sentence changing */
+.source { margin-bottom: 14px; }
+.source:last-child { margin-bottom: 0; }
+.story { line-height: 2.1; }
+.slot { min-width: 58px; min-height: 44px; padding: 6px 10px 2px; line-height: 1.2; font-weight: 800; color: #16191a; background: #fff; border: 0; border-radius: 8px; }
+.slot.active { background: var(--yellow); }
+.slot:focus-visible { outline-color: var(--yellow); }
+.picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.picks .btn { padding-inline: 4px; }
+.blanks { margin: 0; padding-left: 24px; }
+.blanks li + li { margin-top: 10px; }
+
+footer { display: grid; justify-items: start; margin-top: 36px; padding-top: 10px; border-top: 1px solid var(--line); }
+footer a { color: var(--ink); padding: 11px 0; text-underline-offset: 3px; }

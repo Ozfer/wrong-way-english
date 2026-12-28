@@ -1,4 +1,5 @@
-const { parseBank, solved, clean, words, drill, decoys, broken, matches, reason, diff } = globalThis.Grammar;
+// Wrong Way English. Copyright (C) 2026 Ozfer. GPL version 3 with an app store exception: see LICENSE and LICENSE-EXCEPTION.md.
+const { parseBank, solved, clean, words, drill, decoys, broken, matches, reason, diff, storyParts } = globalThis.Grammar;
 const topics = parseBank(window.BANK);
 const { units, steps } = Course.buildCourse(topics);
 const all = topics.flatMap((t) => t.questions);
@@ -44,7 +45,7 @@ function speak(text) {
   speechSynthesis.speak(u);
 }
 
-const whyRight = (q) => (q.type === "choose" ? q.options.find((o) => o.right).why : q.why);
+const whyRight = (q) => (q.type === "story" ? q.topic.rule : q.type === "choose" ? q.options.find((o) => o.right).why : q.why);
 
 /* ---------- choosing questions ---------- */
 // Missed first, then new, then the ones you got right longest ago.
@@ -60,6 +61,10 @@ function mixed() {
   const rest = pick(all.filter((q) => !isMissed(q)), ROUND - missed.length);
   return shuffle([...missed, ...rest]);
 }
+
+const REPO = "https://github.com/Ozfer/wrong-way-english";
+const footer = `<footer><a href="${REPO}">Source code on GitHub</a>
+  <a href="${REPO}/blob/main/LICENSE-EXCEPTION.md">Free software: GPL version 3 with an app store exception</a></footer>`;
 
 /* ---------- home ---------- */
 function home() {
@@ -78,7 +83,8 @@ function home() {
     <label class="switch"><input type="checkbox" data-roast ${save.roast ? "checked" : ""}><span>Roast my wrong answers (pirate, medieval, caveman)</span></label>
     <label class="switch tight"><input type="checkbox" data-easy ${save.easy ? "checked" : ""}><span>Easy mode: multiple choice instead of whole sentences</span></label>
     <input class="search" type="search" placeholder="Find a topic, like past tense" aria-label="Find a topic">
-    <div data-list></div>`);
+    <div data-list></div>
+    ${footer}`);
   const list = app.querySelector("[data-list]");
   const draw = (term) => {
     const words = term.toLowerCase().split(/\s+/).filter(Boolean);
@@ -125,6 +131,7 @@ function ask() {
   keepPlace(round.at);
   const q = round.queue[round.at];
   if (!q) return results();
+  if (q.type === "story") return askStory(q);
   const d = save.easy ? null : drill(q);
   if (d) return askSentence(q, d);
   const retry = round.at >= round.total;
@@ -168,19 +175,23 @@ const onQuit = () => on("[data-quit]", () => { const lesson = round.step; round 
 /* ---------- whole-sentence drills ---------- */
 // First meeting: build it from scrambled words (or retype it, for half of the find-the-mistake ones).
 // After you've seen it: always retype a broken version.
+// What to show above the answer: the sentence to change, or the lines around it.
+const lead = (d) => (d.change ? `<p class="context">${esc(d.change.task)}</p><div class="big source">${esc(d.change.source)}</div>`
+  : d.context ? `<p class="context">${esc(d.context)}</p>` : "");
+const hintFor = (q) => `<details class="rule" data-hint><summary>Need a hint?</summary><p><b>${esc(q.topic.title)}.</b> ${esc(q.topic.rule)}</p></details>`;
+
 function askSentence(q, d) {
-  const flawed = broken(d), typing = flawed && (save.seen[q.id] || (!round.step && q.type === "tap" && q.id.charCodeAt(q.id.length - 1) % 2));
+  const flawed = d.change ? null : broken(d), typing = d.change ? save.seen[q.id] : flawed && (save.seen[q.id] || (!round.step && q.type === "tap" && q.id.charCodeAt(q.id.length - 1) % 2));
   const end = d.target.match(/[.!?]+$/)[0];
-  const context = d.context ? `<p class="context">${esc(d.context)}</p>` : "";
-  const hint = `<details class="rule" data-hint><summary>Need a hint?</summary><p><b>${esc(q.topic.title)}.</b> ${esc(q.topic.rule)}</p></details>`;
-  const sign = typing ? `${context}<div class="big">${esc(flawed.text)}</div>`
+  const context = lead(d), hint = hintFor(q);
+  const sign = typing ? `${context}${flawed ? `<div class="big">${esc(flawed.text)}</div>` : ""}`
     : `${context}<div class="words line" data-line aria-label="Your sentence" aria-live="polite"></div>`;
   const controls = typing
     ? `<form class="stack"><textarea class="typed" rows="3" aria-label="Your corrected sentence" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></textarea><button class="btn go">Check</button></form>`
     : `<div class="words tiles" data-tiles></div><div class="stack"><button class="btn go" data-check disabled>Check</button></div>`;
   show(`${header(q, round.at >= round.total)}
     <section class="sign" data-sign>${sign}</section>
-    <p class="task" data-task>${typing ? "This is wrong. Type the whole sentence the right way." : "Build the sentence. Some of these words don't belong."}</p>
+    <p class="task" data-task>${typing && d.change ? "Type the new sentence." : typing ? "This is wrong. Type the whole sentence the right way." : "Build the sentence. Some of these words don't belong."}</p>
     <div data-controls>${controls}${hint}</div>`);
   onQuit();
 
@@ -207,7 +218,7 @@ function gradeSentence(q, d, text, flawed) {
   const ok = matches(d, text);
   const copied = !ok && flawed && clean(text) === clean(flawed.text);
   const parts = diff(text, d.target), end = d.target.match(/[.!?]+$/)[0];
-  const sign = (d.context ? `<p class="context">${esc(d.context)}</p>` : "") + (ok ? `<div class="big">${esc(d.target)}</div>`
+  const sign = lead(d) + (ok ? `<div class="big">${esc(d.target)}</div>`
     : `<div class="big">${parts.map(([kind, w]) => (kind === "same" ? esc(w) : kind === "extra" ? `<s>${esc(w)}</s>` : `<span class="fix">${esc(w)}</span>`)).join(" ")}${end}</div>`);
 
   const hit = ok ? null : reason(d, text);
@@ -220,11 +231,53 @@ function gradeSentence(q, d, text, flawed) {
     if (hit && hit.option.text) body += `<p><b>${esc(hit.option.text)}:</b> ${esc(hit.option.why)}</p>`;
   }
   // Both sentences together, so it's easy to judge "Mine is correct too".
-  const compare = ok ? `<p><b>${esc(d.target)}</b></p>`
+  const compare = ok ? `<p><b>${esc(text)}</b></p>`
     : `<dl class="compare"><dt>Your answer</dt><dd>${esc(text)}</dd><dt>Correct answer</dt><dd>${esc(d.target)}</dd></dl>${copied ? "" : '<button class="link" data-appeal>Mine is correct too</button>'}`;
   body = compare + body + `<p>${esc(whyRight(q))}</p>`;
   const others = q.type === "choose" ? q.options.filter((o) => !o.right && o !== hit?.option) : [];
   if (others.length) body += `<ul class="others">${others.map((o) => `<li><b>${esc(o.text)}:</b> ${esc(o.why)}</li>`).join("")}</ul>`;
+  finish(q, ok, sign, body);
+}
+
+/* ---------- stories: a, an, the, or nothing ---------- */
+const CHOICES = ["a", "an", "the", ""];
+const wordName = (w) => w || "no word";
+function askStory(q) {
+  const picks = q.blanks.map(() => undefined);
+  let active = 0;
+  show(`${header(q, round.at >= round.total)}
+    <section class="sign" data-sign><div class="big story" data-story></div></section>
+    <p class="task" data-task>Fill in every blank. Some need no word at all.</p>
+    <div data-controls><div class="picks">${CHOICES.map((w, i) => `<button class="btn" data-pick="${i}">${wordName(w)}</button>`).join("")}</div>
+      <div class="stack"><button class="btn go" data-check disabled>Check</button></div>${hintFor(q)}</div>`);
+  onQuit();
+  const draw = () => {
+    app.querySelector("[data-story]").innerHTML = storyParts(q, picks).map((p) => (p.text !== undefined ? esc(p.text)
+      : `<button class="slot ${p.blank === active ? "active" : ""}" data-slot="${p.blank}" aria-label="Blank ${p.blank + 1}: ${p.word === undefined ? "empty" : wordName(p.word)}">${p.word === undefined ? "&nbsp;" : p.word || "–"}</button>`)).join("");
+    app.querySelector("[data-check]").disabled = picks.includes(undefined);
+    on("[data-slot]", (el) => { active = +el.dataset.slot; draw(); });
+  };
+  draw();
+  on("[data-pick]", (el) => {
+    picks[active] = CHOICES[el.dataset.pick];
+    // Move to the next empty blank, wrapping around. Stay put when they're all filled.
+    const order = picks.map((_, i) => (active + 1 + i) % picks.length), next = order.find((i) => picks[i] === undefined);
+    if (next !== undefined) active = next;
+    draw();
+  });
+  on("[data-check]", () => gradeStory(q, picks));
+}
+function gradeStory(q, picks) {
+  const right = (i) => q.blanks[i].answers.includes(picks[i]);
+  const ok = picks.every((_, i) => right(i));
+  const fixed = storyParts(q, picks.map((p, i) => (right(i) ? p : q.blanks[i].answers[0])));
+  const sign = `<div class="big">${fixed.map((p) => {
+    if (p.text !== undefined) return esc(p.text);
+    if (right(p.blank)) return p.word ? `<b>${p.word}</b>` : "";
+    return `${picks[p.blank] ? `<s>${picks[p.blank]}</s> ` : ""}${p.word ? `<span class="fix">${p.word}</span>` : ""}`;
+  }).join("")}</div>`;
+  const body = `<ol class="blanks">${q.blanks.map((b, i) => `<li>${right(i) ? `<b>${wordName(picks[i])}</b>, right.`
+    : `You picked <b>${wordName(picks[i])}</b>. It's <b>${b.answers.map(wordName).join("</b> or <b>")}</b>.`} ${esc(b.why)}</li>`).join("")}</ol>`;
   finish(q, ok, sign, body);
 }
 
@@ -368,7 +421,8 @@ function coursePage() {
     <p class="note first">Progress is saved in this browser only. If you clear your browser data, it's gone. Save a backup to keep it safe or move it to another phone.</p>
     <div class="stack"><button class="btn" data-backup>Save a backup file</button>
       <button class="btn" data-restore>Load a backup file</button><input type="file" accept=".json,application/json" hidden></div>
-    <p class="note" data-status role="status"></p>`);
+    <p class="note" data-status role="status"></p>
+    ${footer}`);
   on("[data-home]", () => { location.hash = "/"; });
   const carryOn = () => { if (resume()) location.hash = "/quiz"; else coursePage(); };
   on("[data-resume]", carryOn);
@@ -443,7 +497,7 @@ async function restore(file) {
 /* ---------- keyboard: 1 to 4 picks an answer ---------- */
 addEventListener("keydown", (e) => {
   if (e.target.matches("input, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (/^[1-4]$/.test(e.key)) app.querySelector(`[data-opt="${e.key - 1}"]`)?.click();
+  if (/^[1-4]$/.test(e.key)) app.querySelector(`[data-opt="${e.key - 1}"], [data-pick="${e.key - 1}"]`)?.click();
   if (e.key === "Enter" && !e.target.closest("button, summary")) { const n = app.querySelector(".dock [data-next]"); if (n) { e.preventDefault(); n.click(); } }
 });
 

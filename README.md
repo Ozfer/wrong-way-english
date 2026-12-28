@@ -4,9 +4,10 @@ Grammar drills for modern American English, built for phones. Every wrong answer
 
 **Use it: https://ozfer.github.io/wrong-way-english/**
 
-- 89 topics and 827 questions, from plurals and articles to conditionals and phrasal verbs
+- 99 topics and 935 questions, from plurals and articles to conditionals and phrasal verbs
 - A course of short lessons, easiest first, with unit tests, a daily streak, and review of old rules
 - Build whole sentences from scrambled words with tempting extras, or retype a broken sentence correctly
+- Fill in stories with a, an, the, or nothing, and change sentences into negatives, questions, and other times
 - Easy mode switches to multiple choice
 - Missed questions come back at the end of the round, and again in later rounds
 - Optional roasts for sentences that sound like a pirate, a poet, or a caveman
@@ -28,6 +29,10 @@ Questions are plain text in `bank/`. Each line starts with a marker:
     + right answer | why it's right
     - wrong answer | roast | why it's wrong
     ! Tap question with the [mistake] in brackets. | the fix | why
+    ~ A story with [] blanks for a, an, the, or no word
+    * the | why (one line per blank, "-" for no word, "/" between answers that both work)
+    > Make it negative: She works here. (then + and - lines)
+    & Another accepted answer for a > question
     = Typing question with a ___ (hint). | answer/another answer | why
 
 New topics also need a place in the course: add the id to a unit in `course.js`.
@@ -39,3 +44,7 @@ Roast codes: `c` caveman, `m` medieval, `p` pirate, `r` robot, `t` translated wo
 Then check your work:
 
     node tests/check.cjs
+
+## License
+
+GNU General Public License, version 3, with an extra permission for app stores. See [LICENSE](LICENSE) and [LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md).
